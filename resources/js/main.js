@@ -109,31 +109,11 @@ document.addEventListener('DOMContentLoaded', () => {
     revealElements.forEach(el => observer.observe(el));
   }
 
-  // --- Contact form handling ---
-  const contactForm = document.getElementById('contact-form');
-  if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-
-      const formData = new FormData(contactForm);
-      const data = Object.fromEntries(formData.entries());
-
-      // Show success state
-      const submitBtn = contactForm.querySelector('button[type="submit"]');
-      const originalText = submitBtn.textContent;
-      submitBtn.textContent = 'Message Sent';
-      submitBtn.disabled = true;
-      submitBtn.style.opacity = '0.7';
-
-      // Reset after 3 seconds
-      setTimeout(() => {
-        submitBtn.textContent = originalText;
-        submitBtn.disabled = false;
-        submitBtn.style.opacity = '1';
-        contactForm.reset();
-      }, 3000);
-    });
-  }
+  // NOTE: The contact form (#contact-form) is handled entirely by the inline
+  // script in pages/contact.html, which validates fields and submits to
+  // Web3Forms. A second handler here previously faked a "Message Sent" state
+  // with no validation, which caused empty/invalid submissions to appear
+  // successful. It has been removed to avoid conflicting handlers.
 
   // --- Cookie settings page toggles ---
   const savePrefsBtn = document.getElementById('save-cookie-prefs');
