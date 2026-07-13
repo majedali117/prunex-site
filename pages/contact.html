@@ -104,6 +104,30 @@
       min-height: 120px;
     }
 
+    /* Inline validation error states */
+    .form-group input.input-error,
+    .form-group select.input-error,
+    .form-group textarea.input-error {
+      border-color: #c00;
+    }
+
+    .form-group input.input-error:focus,
+    .form-group select.input-error:focus,
+    .form-group textarea.input-error:focus {
+      border-color: #c00;
+    }
+
+    .field-error {
+      color: #c00;
+      font-size: 0.75rem;
+      line-height: 1.4;
+      min-height: 1em;
+    }
+
+    .field-error:empty {
+      display: none;
+    }
+
     .privacy-notice {
       font-size: 0.8125rem;
       color: var(--text-muted);
@@ -229,6 +253,7 @@
       margin: 0 auto;
     }
   </style>
+  <link rel="icon" href="../resources/images/logo.png" type="image/png">
 </head>
 
 <body>
@@ -380,18 +405,92 @@
     const formError = document.getElementById('form-error');
     const submitBtn = contactForm ? contactForm.querySelector('button[type="submit"]') : null;
 
+    const nameEl = document.getElementById('full-name');
+    const emailEl = document.getElementById('work-email');
+    const companyEl = document.getElementById('company');
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    // Translate with English fallback (i18n may default to German).
+    function tt(key, fallback) {
+      try {
+        const v = window.i18n && window.i18n.t ? window.i18n.t(key) : key;
+        return v && v !== key ? v : fallback;
+      } catch (err) {
+        return fallback;
+      }
+    }
+
+    function setFieldError(input, message) {
+      const group = input.closest('.form-group');
+      if (!group) return;
+      input.classList.add('input-error');
+      input.setAttribute('aria-invalid', 'true');
+      let err = group.querySelector('.field-error');
+      if (!err) {
+        err = document.createElement('span');
+        err.className = 'field-error';
+        err.setAttribute('role', 'alert');
+        group.appendChild(err);
+      }
+      err.textContent = message;
+    }
+
+    function clearFieldError(input) {
+      const group = input.closest('.form-group');
+      if (!group) return;
+      input.classList.remove('input-error');
+      input.removeAttribute('aria-invalid');
+      const err = group.querySelector('.field-error');
+      if (err) err.textContent = '';
+    }
+
+    function validateForm() {
+      let firstInvalid = null;
+      [nameEl, emailEl, companyEl].forEach(clearFieldError);
+
+      if (!nameEl.value.trim()) {
+        setFieldError(nameEl, tt('contact.err_name', 'Please enter your full name.'));
+        firstInvalid = firstInvalid || nameEl;
+      }
+
+      const emailVal = emailEl.value.trim();
+      if (!emailVal) {
+        setFieldError(emailEl, tt('contact.err_email_required', 'Please enter your work email.'));
+        firstInvalid = firstInvalid || emailEl;
+      } else if (!emailRegex.test(emailVal)) {
+        setFieldError(emailEl, tt('contact.err_email_invalid', 'Please enter a valid email address.'));
+        firstInvalid = firstInvalid || emailEl;
+      }
+
+      if (!companyEl.value.trim()) {
+        setFieldError(companyEl, tt('contact.err_company', 'Please enter your company name.'));
+        firstInvalid = firstInvalid || companyEl;
+      }
+
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return false;
+      }
+      return true;
+    }
+
+    // Clear a field's error as soon as the user starts correcting it.
+    [nameEl, emailEl, companyEl].forEach(function (el) {
+      if (el) el.addEventListener('input', function () { clearFieldError(el); });
+    });
+
     if (contactForm) {
       contactForm.addEventListener('submit', async function(e) {
         e.preventDefault();
 
-        // Basic validation
-        const name = document.getElementById('full-name').value.trim();
-        const email = document.getElementById('work-email').value.trim();
-        const company = document.getElementById('company').value.trim();
-
-        if (!name || !email || !company) {
+        // Validate required fields and email format before sending.
+        if (!validateForm()) {
           return;
         }
+
+        const name = nameEl.value.trim();
+        const email = emailEl.value.trim();
+        const company = companyEl.value.trim();
 
         // Disable button and show loading state
         if (submitBtn) {
@@ -410,7 +509,10 @@
             company: company,
             job_title: document.getElementById('job-title').value.trim(),
             interest: document.getElementById('interest').value,
-            message: document.getElementById('message').value.trim()
+            message: document.getElementById('message').value.trim(),
+            // Honeypot: real users leave this hidden checkbox unchecked; bots
+            // that auto-fill fields trip it and Web3Forms silently drops the spam.
+            botcheck: contactForm.querySelector('input[name="botcheck"]').checked
           });
 
           console.log('Sending to Web3Forms...');
