@@ -14,10 +14,10 @@
  */
 (function () {
   function getBasePath() {
-    const path = window.location.pathname;
-    if (path.includes('/pages/blog/')) return '../../';
-    if (path.includes('/pages/')) return '../';
-    return '';
+    // The site is served from the domain root (prunex.ai). Pages live at
+    // /pages/... (German) and /en/pages/... (English), so a relative base
+    // would point at the wrong folder.
+    return '/';
   }
 
   function replaceBasePaths(html, basePath) {
@@ -39,10 +39,13 @@
     const basePath = getBasePath();
     const componentsPath = basePath + 'resources/components/';
 
+    // Pages built by tools/build.mjs already contain the header, footer and
+    // cookie banner; only fetch what still has a placeholder.
+    const need = (id, file) => document.getElementById(id) ? loadComponent(componentsPath + file) : Promise.resolve('');
     const [headerHtml, footerHtml, cookieHtml] = await Promise.all([
-      loadComponent(componentsPath + 'header.html'),
-      loadComponent(componentsPath + 'footer.html'),
-      loadComponent(componentsPath + 'cookie-banner.html')
+      need('site-header', 'header.html'),
+      need('site-footer', 'footer.html'),
+      need('site-cookie-banner', 'cookie-banner.html')
     ]);
 
     // Inject header
