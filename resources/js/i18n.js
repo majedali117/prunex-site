@@ -35,7 +35,19 @@
     }
   }
 
+  // Pages built by tools/build.mjs carry data-static-lang: German at /...,
+  // English at /en/.... The page itself fixes the language.
+  function staticLang() {
+    return document.documentElement.getAttribute('data-static-lang');
+  }
+
+  function alternateHref(lang) {
+    var link = document.querySelector('link[rel="alternate"][hreflang="' + lang + '"]');
+    return link ? link.getAttribute('href') : null;
+  }
+
   function getSavedLang() {
+    if (staticLang()) return staticLang();
     var fromUrl = getUrlLang();
     if (fromUrl) return fromUrl;
     try {
@@ -54,7 +66,7 @@
 
   // Canonical: the German (default) version is the bare URL, English is ?lang=en.
   function updateCanonical() {
-    if (contentLang()) return;
+    if (contentLang() || staticLang()) return;
     var url = SITE_ORIGIN + window.location.pathname.replace(/index\.html$/, '');
     if (currentLang !== DEFAULT_LANG) url += '?lang=' + currentLang;
     var link = document.querySelector('link[rel="canonical"]');
@@ -87,10 +99,10 @@
   }
 
   function getBasePath() {
-    var path = window.location.pathname;
-    if (path.includes('/pages/blog/')) return '../../';
-    if (path.includes('/pages/')) return '../';
-    return '';
+    // The site is served from the domain root (prunex.ai). Pages live at
+    // /pages/... (German) and /en/pages/... (English), so a relative base
+    // would point at the wrong folder.
+    return '/';
   }
 
   async function loadTranslations(lang) {
@@ -190,9 +202,37 @@
       var btn = e.target.closest('.lang-btn');
       if (!btn) return;
       var lang = btn.getAttribute('data-lang');
-      if (lang) switchLanguage(lang);
+      if (!lang) return;
+      // On built pages the switch is a link to the other language's page.
+      if (btn.tagName === 'A') { saveLang(lang); return; }
+      switchLanguage(lang);
     });
   }
+
+  // Old links like /pages/offerings.html?lang=en now have their own page:
+  // send them there, and drop a ?lang that matches the page.
+  function redirectOldLangParam() {
+    var wanted = getUrlLang();
+    if (!wanted || !staticLang()) return false;
+    if (wanted !== staticLang()) {
+      var target = alternateHref(wanted);
+      if (target) {
+        // Same site, so keep the current host (also works on a local preview).
+        var path = new URL(target, window.location.href).pathname;
+        window.location.replace(path + window.location.hash);
+        return true;
+      }
+    }
+    try {
+      var params = new URLSearchParams(window.location.search);
+      params.delete('lang');
+      var q = params.toString();
+      history.replaceState(null, '', window.location.pathname + (q ? '?' + q : '') + window.location.hash);
+    } catch (e) { /* silent */ }
+    return false;
+  }
+
+  if (redirectOldLangParam()) return;
 
   async function init() {
     currentLang = getSavedLang();

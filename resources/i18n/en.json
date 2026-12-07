@@ -26,7 +26,8 @@
     "cookie_settings": "Cookie Settings",
     "linkedin": "LinkedIn",
     "copyright": "2026 Prunex. All rights reserved.",
-    "ai_act_check": "AI Act check"
+    "ai_act_check": "AI Act check",
+    "inception": "Member of NVIDIA Inception"
   },
   "cookie_banner": {
     "text": "We use cookies to improve your experience. By continuing to visit this site you agree to our use of cookies.",
@@ -698,5 +699,26 @@
       "title": "Cookie policy | Prunex",
       "desc": "Which cookies prunex.ai uses and how to manage your preferences."
     }
+  },
+  "kicheck": {
+    "h1": "AI check: how safely does your company use generative AI?",
+    "lead": "8 questions, 5 minutes. See right away where you stand on GDPR and the EU AI Act. Nothing is stored or sent.",
+    "go": "Show my result",
+    "gapsh": "Your main gaps:",
+    "cta": "Prunex closes these gaps with a self-hosted AI gateway and browser extension: personal data is removed before it's sent, and every request creates audit-ready evidence. We're taking five Berlin design partners from January (8 weeks free).",
+    "book": "Book a 20-minute call",
+    "mail": "Or email n.khamash@prunex.ai",
+    "faqh": "What the check covers",
+    "f1q": "What does Art. 50 of the EU AI Act require?",
+    "f1a": "Since 2 August 2026, people must be told when they interact with an AI system (for example a chatbot), and AI-generated content must carry a machine-readable label. For systems on the market before 2 August 2026, the labelling duty (Art. 50(2)) applies from 2 December 2026.",
+    "f2q": "What is new in Art. 5 of the AI Act?",
+    "f2a": "Art. 5 bans certain AI practices, such as emotion recognition at work. The AI Omnibus (Regulation (EU) 2026/1744) adds bans on nudifier apps and AI-generated child sexual abuse material. Companies should block such uses technically and be able to prove it.",
+    "f3q": "Can a company use ChatGPT in line with GDPR?",
+    "f3a": "Yes, if personal data never reaches the prompt, or if there is a legal basis, a data processing agreement and suitable technical measures (Art. 5, 28 and 32 GDPR). An AI gateway removes names, IBANs or health data before sending and logs every request.",
+    "f4q": "What is shadow AI?",
+    "f4a": "Shadow AI means AI tools staff use without approval, often on personal accounts. Without a view of it you can't meet GDPR or the AI literacy duty in Art. 4 of the AI Act.",
+    "f5q": "How does Prunex help?",
+    "f5a": "Prunex is a self-hosted AI gateway with a browser extension. It detects and redacts personal data, enforces AI policies in real time, makes shadow AI visible and keeps an audit-ready log. Your data doesn't leave your network.",
+    "foot": "This check is guidance, not legal advice. Sources: Bitkom (Oct 2025), Regulations (EU) 2024/1689 and 2026/1744."
   }
 }

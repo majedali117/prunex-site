@@ -1,0 +1,957 @@
+<!-- Built by tools/build.mjs from src/index.html. Edit the template, not this file. -->
+<!DOCTYPE html>
+<html data-static-lang="en" lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="seo.home.title">AI Gateway for GDPR & the EU AI Act | Prunex</title>
+  <meta name="description" data-i18n-content="seo.home.desc" content="Prunex is the self-hosted AI compliance gateway for ChatGPT, Copilot and LLMs: redact personal data, stop shadow AI and produce EU AI Act evidence.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#1a3a2a">
+  <link rel="icon" type="image/png" href="/resources/images/logo.png">
+  <meta property="og:site_name" content="Prunex">
+  <meta property="og:type" content="website">
+  <meta property="og:title" data-i18n-content="seo.home.title" content="AI Gateway for GDPR & the EU AI Act | Prunex">
+  <meta property="og:description" data-i18n-content="seo.home.desc" content="Prunex is the self-hosted AI compliance gateway for ChatGPT, Copilot and LLMs: redact personal data, stop shadow AI and produce EU AI Act evidence.">
+  <meta property="og:image" content="https://prunex.ai/resources/images/og-image-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Prunex – AI gateway for GDPR and the EU AI Act">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://prunex.ai/resources/images/og-image-en.png">
+
+  <link rel="stylesheet" href="/resources/css/styles.css">
+  <style>
+    /* Hero abstract visual */
+    .hero-visual {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 55%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .hero-visual svg {
+      position: absolute;
+      top: 50%;
+      right: -5%;
+      transform: translateY(-50%);
+      width: 100%;
+      height: 90%;
+      opacity: 0.12;
+    }
+
+    .hero-visual svg path {
+      fill: none;
+      stroke: var(--green);
+      stroke-width: 1;
+    }
+
+    .hero-visual svg circle {
+      fill: none;
+      stroke: var(--green);
+      stroke-width: 1;
+    }
+
+    @keyframes trace {
+      0% {
+        stroke-dashoffset: 1000;
+      }
+
+      100% {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    .hero-visual svg .animate-path {
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      animation: trace 4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    .hero-visual svg .animate-path-delay {
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      animation: trace 4s cubic-bezier(0.4, 0, 0.2, 1) 0.5s forwards;
+    }
+
+    .hero-visual svg .animate-path-delay-2 {
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      animation: trace 4s cubic-bezier(0.4, 0, 0.2, 1) 1s forwards;
+    }
+
+    @media (max-width: 768px) {
+      .hero-visual {
+        display: none;
+      }
+    }
+
+    /* Process flow */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      position: relative;
+    }
+
+    .process-grid::before {
+      content: '';
+      position: absolute;
+      top: 36px;
+      left: 12.5%;
+      right: 12.5%;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .process-step {
+      text-align: center;
+      position: relative;
+    }
+
+    .process-number {
+      width: 72px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-radius: 50%;
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin: 0 auto 20px;
+      position: relative;
+      z-index: 1;
+      transition: border-color var(--transition), color var(--transition);
+    }
+
+    .process-step:hover .process-number {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .process-step h4 {
+      margin-bottom: 8px;
+    }
+
+    .process-step p {
+      font-size: 0.875rem;
+      max-width: 220px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 768px) {
+      .process-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .process-grid::before {
+        display: none;
+      }
+    }
+
+    /* Architecture diagram */
+    .arch-diagram {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 48px 32px;
+      background: var(--gray-50);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .arch-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+    }
+
+    .arch-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      flex: 0 0 auto;
+    }
+
+    .arch-box {
+      padding: 14px 24px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--white);
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-align: center;
+      min-width: 140px;
+      color: var(--text-primary);
+    }
+
+    .arch-box-accent {
+      border-color: var(--green);
+      border-width: 2px;
+      background: var(--white);
+      font-weight: 700;
+      min-width: 180px;
+      padding: 20px 28px;
+    }
+
+    .arch-box-accent span {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .arch-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      color: var(--gray-400);
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 768px) {
+      .arch-row {
+        flex-direction: column;
+        gap: 0;
+      }
+
+      .arch-arrow {
+        transform: rotate(90deg);
+        width: auto;
+        height: 40px;
+      }
+    }
+
+    /* Audience grid */
+    .audience-card {
+      padding: 32px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      transition: border-color var(--transition);
+    }
+
+    .audience-card:hover {
+      border-color: var(--green);
+    }
+
+    .audience-card h3 {
+      font-size: 1.125rem;
+      margin-bottom: 8px;
+    }
+
+    .audience-card p {
+      font-size: 0.9375rem;
+    }
+
+    /* Teaser section */
+    .teaser-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .teaser-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+    }
+
+    .teaser-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--green);
+      border-radius: 50%;
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 768px) {
+      .teaser-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <link href="https://prunex.ai/en/" rel="canonical">
+  <link href="https://prunex.ai/" hreflang="de" rel="alternate">
+  <link href="https://prunex.ai/en/" hreflang="en" rel="alternate">
+  <link href="https://prunex.ai/" hreflang="x-default" rel="alternate">
+  <meta content="https://prunex.ai/en/" property="og:url">
+  <meta content="en_GB" property="og:locale">
+  <meta content="de_DE" property="og:locale:alternate">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://prunex.ai/#organization",
+      "name": "Prunex",
+      "legalName": "Prunex UG",
+      "url": "https://prunex.ai/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://prunex.ai/resources/images/logo.png",
+        "width": 640,
+        "height": 640
+      },
+      "email": "n.khamash@prunex.ai",
+      "sameAs": [
+        "https://www.linkedin.com/company/prunex"
+      ],
+      "description": "Prunex builds a self-hosted AI compliance gateway that enforces GDPR and EU AI Act controls on employee and application use of LLMs.",
+      "areaServed": [
+        "DE",
+        "AT",
+        "CH",
+        "EU"
+      ],
+      "knowsLanguage": [
+        "de",
+        "en"
+      ],
+      "memberOf": {
+        "@type": "Organization",
+        "name": "NVIDIA Inception",
+        "url": "https://www.nvidia.com/en-us/startups/"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://prunex.ai/#website",
+      "url": "https://prunex.ai/",
+      "name": "Prunex",
+      "inLanguage": [
+        "de",
+        "en"
+      ],
+      "publisher": {
+        "@id": "https://prunex.ai/#organization"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://prunex.ai/#software",
+      "name": "Prunex AI Compliance Gateway",
+      "alternateName": "Prunex KI-Gateway",
+      "applicationCategory": "SecurityApplication",
+      "applicationSubCategory": "AI governance and data loss prevention",
+      "operatingSystem": "Linux (Docker, Kubernetes); browser extension for Firefox and Chrome",
+      "description": "Self-hosted gateway between staff, apps and LLMs such as ChatGPT, Claude, Gemini and Copilot. It detects and redacts personal data, enforces AI usage policies, discovers shadow AI, applies EU AI Act Art. 50 transparency labels and keeps an audit-ready log.",
+      "featureList": [
+        "PII detection and redaction (DE/EN)",
+        "Policy enforcement for LLM prompts and files",
+        "Shadow AI discovery",
+        "EU AI Act Art. 50 transparency labelling",
+        "Audit log and compliance evidence export",
+        "Self-hosted, no data leaves your network"
+      ],
+      "inLanguage": [
+        "de",
+        "en"
+      ],
+      "url": "https://prunex.ai/en/pages/offerings.html",
+      "publisher": {
+        "@id": "https://prunex.ai/#organization"
+      },
+      "provider": {
+        "@id": "https://prunex.ai/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://prunex.ai/en/#webpage",
+      "url": "https://prunex.ai/en/",
+      "name": "AI Gateway for GDPR & the EU AI Act | Prunex",
+      "description": "Prunex is the self-hosted AI compliance gateway for ChatGPT, Copilot and LLMs: redact personal data, stop shadow AI and produce EU AI Act evidence.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://prunex.ai/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+
+<body>
+  <!-- Prunex Header Component -->
+<header class="header">
+  <div class="container">
+    <div class="header-inner">
+      <a href="/en/" class="logo" aria-label="Prunex Home">
+        <div class="logo-mark" aria-hidden="true"><img src="/resources/images/logo.png" alt="Prunex"></div>
+        <span>Prunex</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/en/pages/about.html" data-i18n="header.about">About</a>
+        <a href="/en/pages/offerings.html" data-i18n="header.offerings">Offerings</a>
+        <a href="/en/pages/demo-chat.html" data-i18n="header.demo">Demo</a>
+        <a href="/en/pages/blog.html" data-i18n="header.blog">Blog</a>
+        <a href="/en/pages/contact.html" data-i18n="header.contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switcher">
+          <a href="/" lang="de" hreflang="de" data-lang="de" class="lang-btn">DE</a>
+          <a aria-current="true" href="/en/" lang="en" hreflang="en" data-lang="en" class="lang-btn active">EN</a>
+        </div>
+        <a href="/en/pages/assessment.html" class="btn btn-primary" data-i18n="header.cta">Free Compliance Assessment</a>
+        <button class="menu-toggle" aria-label="Toggle menu"><span></span></button>
+      </div>
+    </div>
+  </div>
+  <div class="mobile-nav">
+    <a href="/en/pages/about.html" data-i18n="header.about">About</a>
+    <a href="/en/pages/offerings.html" data-i18n="header.offerings">Offerings</a>
+    <a href="/en/pages/demo-chat.html" data-i18n="header.demo">Demo</a>
+    <a href="/en/pages/blog.html" data-i18n="header.blog">Blog</a>
+    <a href="/en/pages/contact.html" data-i18n="header.contact">Contact</a>
+    <a href="/en/pages/why-prunex.html" data-i18n="header.why_prunex">Why Prunex</a>
+  </div>
+</header>
+
+
+  <main>
+
+    <!-- 1. Hero -->
+    <section class="hero" style="position: relative; overflow: hidden;">
+      <div class="container">
+        <div class="hero-content reveal">
+          <span class="eyebrow" data-i18n="home.hero_eyebrow">Enterprise AI Governance</span>
+          <h1 data-i18n="home.hero_title">Govern AI with Confidence</h1>
+          <p data-i18n="home.hero_desc">Prunex helps enterprises enforce policy, support compliance, and govern responsible AI across models, agents, and workflows.</p>
+          <div class="hero-actions">
+            <a href="/en/pages/assessment.html" class="btn btn-primary btn-lg" data-i18n="home.hero_cta_primary">Free Compliance Assessment</a>
+            <a href="/en/pages/demo-chat.html" class="btn btn-lg" data-i18n="home.hero_cta_secondary">Try Prunex Demo</a>
+          </div>
+          <p style="margin-top: 16px; font-size: 0.8125rem; color: var(--text-muted);">or <a href="/en/pages/contact.html" style="color: var(--text-secondary); text-decoration: underline;">schedule a call</a> with our team</p>
+        </div>
+      </div>
+
+      <!-- Abstract governance visual -->
+      <div class="hero-visual" aria-hidden="true">
+        <svg viewBox="0 0 600 500" preserveAspectRatio="xMidYMid meet">
+          <!-- Geometric governance paths -->
+          <path class="animate-path" d="M100,250 L200,150 L400,150 L500,250" />
+          <path class="animate-path-delay" d="M100,250 L200,350 L400,350 L500,250" />
+          <path class="animate-path-delay" d="M200,150 L200,350" />
+          <path class="animate-path-delay" d="M400,150 L400,350" />
+          <path class="animate-path-delay-2" d="M300,100 L300,400" />
+          <!-- Junction nodes -->
+          <circle class="animate-path" cx="200" cy="150" r="4" />
+          <circle class="animate-path" cx="400" cy="150" r="4" />
+          <circle class="animate-path-delay" cx="200" cy="350" r="4" />
+          <circle class="animate-path-delay" cx="400" cy="350" r="4" />
+          <circle class="animate-path-delay-2" cx="300" cy="250" r="8" />
+          <circle class="animate-path" cx="100" cy="250" r="4" />
+          <circle class="animate-path" cx="500" cy="250" r="4" />
+          <!-- Cross connections -->
+          <path class="animate-path-delay-2" d="M200,150 L400,350" />
+          <path class="animate-path-delay-2" d="M200,350 L400,150" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- Trust Stats Bar -->
+    <section class="section-sm section-border-top trust-stats">
+      <div class="container">
+        <div class="grid grid-3 reveal">
+          <div class="trust-stat">
+            <div class="trust-stat-value">68%</div>
+            <div class="trust-stat-label" data-i18n="home.stat_1_label">of enterprises report AI data leakage incidents</div>
+          </div>
+          <div class="trust-stat-divider">
+            <div class="trust-stat-value">$5.1M</div>
+            <div class="trust-stat-label" data-i18n="home.stat_2_label">average cost of a data breach in 2025</div>
+          </div>
+          <div class="trust-stat">
+            <div class="trust-stat-value">77%</div>
+            <div class="trust-stat-label" data-i18n="home.stat_3_label">of companies reported AI-related security incidents</div>
+          </div>
+        </div>
+        <div class="trust-stat-sources reveal">Sources: Cyberhaven 2025 Enterprise DLP Report · IBM/Ponemon Cost of a
+          Data Breach 2025 · HiddenLayer AI Threat Landscape 2025</div>
+      </div>
+    </section>
+
+
+    <!-- 2. Core Values -->
+    <section class="section section-border-top">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <span class="eyebrow" data-i18n="home.core_eyebrow">What We Deliver</span>
+          <h2 data-i18n="home.core_title">Core capabilities</h2>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="card reveal reveal-delay-1">
+            <div class="icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <h3 data-i18n="home.core_1_title">Policy Control</h3>
+            <p>Define, version, and enforce AI usage policies consistently across your organisation's systems and teams.
+            </p>
+            <p class="card-example">Example: Define who can access which AI models, with what data, under what
+              conditions.</p>
+          </div>
+
+          <div class="card reveal reveal-delay-2">
+            <div class="icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M9 11l3 3L22 4" />
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+              </svg>
+            </div>
+            <h3 data-i18n="home.core_2_title">Compliance Readiness</h3>
+            <p>Map governance controls to regulatory requirements and generate structured evidence for audits and
+              reviews.</p>
+            <p class="card-example">Example: Auto-generate audit trails aligned to EU AI Act, GDPR, HIPAA, NIST AI RMF,
+              or ISO 42001.</p>
+          </div>
+
+          <div class="card reveal reveal-delay-3">
+            <div class="icon">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 16v-4" />
+                <path d="M12 8h.01" />
+              </svg>
+            </div>
+            <h3 data-i18n="home.core_3_title">Responsible AI</h3>
+            <p>Embed fairness, transparency, and ethical oversight into AI operations as standard practice, not an
+              afterthought.</p>
+            <p class="card-example">Example: Detect and flag biased outputs, block sensitive data exposure, log every
+              decision.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 3. Why This Matters -->
+    <section class="section section-gray">
+      <div class="container">
+        <div class="grid grid-2" style="gap: 60px; align-items: center;">
+          <div class="reveal">
+            <span class="eyebrow" data-i18n="home.landscape_eyebrow">The Landscape</span>
+            <h2 data-i18n="home.landscape_title">Why AI governance matters now</h2>
+            <p class="mb-24">Enterprises are deploying AI at pace. But governance has not kept up. Without structured
+              controls, organisations face regulatory risk, reputational exposure, and operational gaps they cannot
+              easily close later.</p>
+            <div class="feature-list">
+              <div class="feature-list-item feature-list-item-compact">
+                <div class="feature-list-icon"></div>
+                <div>
+                  <h4 data-i18n="home.landscape_1_title">Accelerating AI adoption</h4>
+                  <p data-i18n="home.landscape_1_desc">AI is moving from experiments to production across every enterprise function. Governance must be operational, not theoretical.</p>
+                </div>
+              </div>
+              <div class="feature-list-item feature-list-item-compact">
+                <div class="feature-list-icon"></div>
+                <div>
+                  <h4 data-i18n="home.landscape_2_title">Fragmented oversight</h4>
+                  <p data-i18n="home.landscape_2_desc">Most organisations rely on scattered policies, manual reviews, and team-level controls. This creates blind spots and inconsistency.</p>
+                </div>
+              </div>
+              <div class="feature-list-item feature-list-item-compact">
+                <div class="feature-list-icon"></div>
+                <div>
+                  <h4 data-i18n="home.landscape_3_title">Rising compliance expectations</h4>
+                  <p data-i18n="home.landscape_3_desc">Regulators, boards, and customers expect verifiable AI governance. Written policies alone are no longer sufficient.</p>
+                </div>
+              </div>
+              <div class="feature-list-item feature-list-item-compact">
+                <div class="feature-list-icon"></div>
+                <div>
+                  <h4 data-i18n="home.landscape_4_title">Responsible AI as an imperative</h4>
+                  <p data-i18n="home.landscape_4_desc">Bias, fairness, and transparency are board-level concerns. Organisations need structured ways to monitor and enforce ethical standards.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal reveal-delay-2">
+            <div class="card card-dark-lg">
+              <h3 style="color: var(--white); margin-bottom: 20px;" data-i18n="home.cost_title">The cost of waiting</h3>
+              <div class="dark-info-grid">
+                <div class="dark-info-block">
+                  <div class="dark-info-block-title" data-i18n="home.cost_1_title">Regulatory exposure</div>
+                  <div class="dark-info-block-text">Non-compliance penalties grow as AI regulation matures globally.
+                  </div>
+                </div>
+                <div class="dark-info-block">
+                  <div class="dark-info-block-title" data-i18n="home.cost_2_title">Stalled deployments</div>
+                  <div class="dark-info-block-text">Without governance, compliance and security teams block production
+                    rollouts.</div>
+                </div>
+                <div class="dark-info-block">
+                  <div class="dark-info-block-title" data-i18n="home.cost_3_title">Reputational risk</div>
+                  <div class="dark-info-block-text">Uncontrolled AI outputs can cause real harm and public trust
+                    erosion.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Real-World AI Governance Failures -->
+    <section class="section section-border-top">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <span class="eyebrow" data-i18n="home.urgent_eyebrow">Why This Is Urgent</span>
+          <h2 data-i18n="home.urgent_title">What happens without AI governance</h2>
+          <p data-i18n="home.urgent_desc">These are real incidents that impacted real enterprises. Each could have been prevented with proper AI policy enforcement.</p>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="card card-dark reveal reveal-delay-1">
+            <div class="case-study-label">Case Study</div>
+            <h3 data-i18n="home.case_1_title">Samsung Source Code Leak</h3>
+            <p>Samsung employees pasted proprietary semiconductor source code and internal meeting recordings into
+              ChatGPT. Confidential data entered a third-party AI system with no retrieval mechanism.</p>
+            <div class="case-study-prevention">
+              <div class="case-study-prevention-title">How Prunex helps prevent this</div>
+              <div class="case-study-prevention-text">Policy-based controls that detect and block sensitive data before
+                it reaches external AI systems. Every interaction inspected, evaluated, and logged.</div>
+            </div>
+            <a href="/pages/blog/samsung-chatgpt-data-leak.html" class="case-study-link">Read full analysis
+              <span>→</span></a>
+          </div>
+
+          <div class="card card-dark reveal reveal-delay-2">
+            <div class="case-study-label">Case Study</div>
+            <h3 data-i18n="home.case_2_title">ChatGPT Payment Data Exposure</h3>
+            <p>A bug in ChatGPT's infrastructure exposed chat histories and payment information of 1.2% of Plus
+              subscribers, including names, email addresses, and partial credit card numbers.</p>
+            <div class="case-study-prevention">
+              <div class="case-study-prevention-title">How Prunex helps prevent this</div>
+              <div class="case-study-prevention-text">Continuous monitoring of AI system outputs for PII exposure.
+                Automated redaction and audit logging of every data flow.</div>
+            </div>
+            <a href="/pages/blog/chatgpt-data-leak-2023.html" class="case-study-link">Read full analysis
+              <span>→</span></a>
+          </div>
+
+          <div class="card card-dark reveal reveal-delay-3">
+            <div class="case-study-label">Industry Data</div>
+            <h3 data-i18n="home.case_3_title">Shadow AI Is the Norm</h3>
+            <p>68% of enterprises report AI data leakage from employees sharing sensitive information with AI tools.
+              Only 23% have comprehensive security policies addressing these risks.</p>
+            <div class="case-study-prevention">
+              <div class="case-study-prevention-title">How Prunex helps prevent this</div>
+              <div class="case-study-prevention-text">Enterprise-wide governance layer that enforces policy across every
+                AI interaction, regardless of the tool or model employees use.</div>
+            </div>
+            <a href="/pages/blog/repeated-token-attack-chatgpt.html" class="case-study-link">Read full analysis
+              <span>→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 4. How Prunex Works -->
+    <section class="section section-border-top">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <span class="eyebrow" data-i18n="home.how_eyebrow">How It Works</span>
+          <h2 data-i18n="home.how_title">Four steps to governed AI</h2>
+          <p>Prunex applies a structured governance process to every AI interaction in your enterprise.</p>
+        </div>
+
+        <div class="process-grid reveal">
+          <div class="process-step">
+            <div class="process-number">1</div>
+            <h4 data-i18n="home.step_1_title">Inspect</h4>
+            <p data-i18n="home.step_1_desc">Analyse prompts, responses, data flows, and tool calls across AI systems in real time.</p>
+          </div>
+
+          <div class="process-step">
+            <div class="process-number">2</div>
+            <h4 data-i18n="home.step_2_title">Evaluate</h4>
+            <p data-i18n="home.step_2_desc">Assess each interaction against your defined policies, rules, and compliance requirements.</p>
+          </div>
+
+          <div class="process-step">
+            <div class="process-number">3</div>
+            <h4 data-i18n="home.step_3_title">Enforce</h4>
+            <p data-i18n="home.step_3_desc">Apply actions automatically: allow, block, redact, or flag based on policy outcomes.</p>
+          </div>
+
+          <div class="process-step">
+            <div class="process-number">4</div>
+            <h4 data-i18n="home.step_4_title">Audit</h4>
+            <p data-i18n="home.step_4_desc">Record every decision with full context. Export structured evidence for reviews and regulators.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 5. Where Prunex Fits -->
+    <section class="section section-gray">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <span class="eyebrow" data-i18n="home.arch_eyebrow">Architecture</span>
+          <h2 data-i18n="home.arch_title">Where Prunex fits</h2>
+          <p>Prunex operates as a governance layer between your enterprise environment and AI systems.</p>
+        </div>
+
+        <div class="arch-diagram reveal">
+          <div class="arch-row">
+            <div class="arch-col">
+              <div class="arch-box" data-i18n="home.arch_enterprise_users">Enterprise Users</div>
+              <div class="arch-box" data-i18n="home.arch_applications">Applications</div>
+              <div class="arch-box" data-i18n="home.arch_internal_tools">Internal Tools</div>
+            </div>
+
+            <div class="arch-arrow">→</div>
+
+            <div class="arch-col">
+              <div class="arch-box-accent">
+                Prunex
+                <span>Governance Layer</span>
+              </div>
+            </div>
+
+            <div class="arch-arrow">→</div>
+
+            <div class="arch-col">
+              <div class="arch-box" data-i18n="home.arch_ai_models">AI Models</div>
+              <div class="arch-box" data-i18n="home.arch_agents_workflows">Agents &amp; Workflows</div>
+              <div class="arch-box" data-i18n="home.arch_ai_outputs">AI Outputs</div>
+            </div>
+          </div>
+
+          <div style="text-align: center; margin-top: 24px; font-size: 0.8125rem; color: var(--text-muted);">
+            Works with Azure OpenAI, AWS Bedrock, internal LLMs, custom agents, and any AI system in your environment.
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 6. Who It's For -->
+    <section class="section section-border-top">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <span class="eyebrow" data-i18n="home.who_eyebrow">Who It's For</span>
+          <h2 data-i18n="home.who_title">Built for enterprise governance</h2>
+          <p>Prunex is designed for the teams and leaders responsible for safe, compliant AI adoption.</p>
+        </div>
+
+        <div class="grid grid-4">
+          <div class="audience-card reveal reveal-delay-1">
+            <h3 data-i18n="home.who_1_title">Security &amp; Compliance Leaders</h3>
+            <p>Enforce data handling policies and maintain audit-ready evidence across all AI systems.</p>
+          </div>
+
+          <div class="audience-card reveal reveal-delay-2">
+            <h3 data-i18n="home.who_2_title">Enterprise AI Teams</h3>
+            <p>Scale AI adoption with built-in governance. Clear boundaries that enable faster, safer deployment.</p>
+          </div>
+
+          <div class="audience-card reveal reveal-delay-3">
+            <h3 data-i18n="home.who_3_title">Regulated Industries</h3>
+            <p>Healthcare, financial services, legal, insurance, and critical infrastructure. Governance that meets
+              sector requirements.</p>
+          </div>
+
+          <div class="audience-card reveal reveal-delay-4">
+            <h3 data-i18n="home.who_4_title">Digital Transformation Leaders</h3>
+            <p>Integrate AI governance into enterprise transformation programmes from the start, not after the fact.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Compliance Frameworks -->
+    <section class="section section-gray">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <span class="eyebrow" data-i18n="home.fw_eyebrow">Compliance Ready</span>
+          <h2 data-i18n="home.fw_title">Built for the frameworks that matter</h2>
+          <p>Prunex is designed to support governance requirements across major regulatory and compliance frameworks.
+          </p>
+        </div>
+
+        <div class="grid grid-3 reveal" style="gap: 16px;">
+          <div class="card framework-card">
+            <div class="framework-card-name" data-i18n="home.fw_euai">EU AI Act</div>
+            <p class="text-xs">Risk classification, transparency obligations, and documentation requirements for AI
+              systems deployed in or serving the EU.</p>
+          </div>
+          <div class="card framework-card">
+            <div class="framework-card-name" data-i18n="home.fw_gdpr">GDPR</div>
+            <p class="text-xs">Data protection and privacy requirements for AI systems processing personal data of EU
+              residents, including automated decision-making safeguards.</p>
+          </div>
+          <div class="card framework-card">
+            <div class="framework-card-name" data-i18n="home.fw_hipaa">HIPAA</div>
+            <p class="text-xs">Safeguards for AI systems handling protected health information, supporting compliance
+              with healthcare data privacy and security requirements.</p>
+          </div>
+          <div class="card framework-card">
+            <div class="framework-card-name" data-i18n="home.fw_nist">NIST AI RMF</div>
+            <p class="text-xs">Structured approach to AI risk management aligned with the NIST Artificial Intelligence
+              Risk Management Framework.</p>
+          </div>
+          <div class="card framework-card">
+            <div class="framework-card-name" data-i18n="home.fw_iso">ISO 42001</div>
+            <p class="text-xs">Support for organisations pursuing AI management system certification under the ISO/IEC
+              42001 standard.</p>
+          </div>
+          <div class="card framework-card">
+            <div class="framework-card-name" data-i18n="home.fw_soc">SOC 2</div>
+            <p class="text-xs">Audit-ready evidence and controls documentation to support SOC 2 trust service criteria
+              for AI operations.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 7. Why Prunex Teaser -->
+    <section class="section section-gray">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <span class="eyebrow" data-i18n="home.diff_eyebrow">Differentiation</span>
+          <h2 data-i18n="home.diff_title">Why Prunex</h2>
+          <p>What makes our approach to AI governance different.</p>
+        </div>
+
+        <div class="teaser-list reveal">
+          <div class="teaser-item">
+            <div class="teaser-dot"></div>
+            <span>Policy-first architecture designed for enterprise complexity</span>
+          </div>
+          <div class="teaser-item">
+            <div class="teaser-dot"></div>
+            <span>Audit-grade evidence generated automatically with every action</span>
+          </div>
+          <div class="teaser-item">
+            <div class="teaser-dot"></div>
+            <span>Responsible AI embedded into operations, not bolted on</span>
+          </div>
+          <div class="teaser-item">
+            <div class="teaser-dot"></div>
+            <span>Observe-first rollout model that reduces adoption risk</span>
+          </div>
+          <div class="teaser-item">
+            <div class="teaser-dot"></div>
+            <span>Integrates with existing identity, logging, and SIEM infrastructure</span>
+          </div>
+          <div class="teaser-item">
+            <div class="teaser-dot"></div>
+            <span>Governance as an enabler of AI adoption, not a blocker</span>
+          </div>
+        </div>
+
+        <div class="text-center reveal">
+          <a href="/en/pages/why-prunex.html" class="btn btn-primary" data-i18n="home.diff_cta">Explore Why Prunex</a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 8. Final CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-block reveal">
+          <h2 data-i18n="home.cta_title">Ready to govern AI with confidence?</h2>
+          <p data-i18n="home.cta_desc">See how Prunex can support your organisation's AI governance requirements with a free compliance assessment or interactive demo.</p>
+          <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+            <a href="/en/pages/assessment.html" class="btn btn-primary btn-lg">Free Compliance Assessment <span class="arrow">→</span></a>
+            <a href="/en/pages/demo-chat.html" class="btn btn-lg">Try Prunex Demo <span class="arrow">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <!-- Prunex Footer Component -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="logo-mark" aria-hidden="true"><img src="/resources/images/logo.png" alt="Prunex"></div>
+          <span>Prunex</span>
+        </div>
+        <p data-i18n="footer.brand_desc">The governance gateway for AI tools, agents, and LLMs, preventing leakage, producing proof, and enabling responsible AI.</p>
+        <p class="footer-inception"><a href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener noreferrer" data-i18n="footer.inception">Member of NVIDIA Inception</a></p>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.company">Company</h4>
+        <a href="/en/pages/about.html" data-i18n="footer.about">About</a>
+        <a href="/en/pages/offerings.html" data-i18n="footer.offerings">Offerings</a>
+        <a href="/en/pages/why-prunex.html" data-i18n="footer.why_prunex">Why Prunex</a>
+        <a href="/en/pages/contact.html" data-i18n="footer.contact_link">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.resources">Resources</h4>
+        <a href="/en/pages/demo-chat.html" data-i18n="footer.demo">Demo</a>
+        <a href="/en/pages/assessment.html" data-i18n="footer.compliance_assessment">Compliance Assessment</a>
+        <a href="/en/pages/ki-check.html" data-i18n="footer.ai_act_check">AI Act check</a>
+        <a href="/en/pages/blog.html" data-i18n="footer.blog">Blog</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.legal">Legal</h4>
+        <a href="/en/pages/privacy.html" data-i18n="footer.privacy_policy">Privacy Policy</a>
+        <a href="/en/pages/cookies.html" data-i18n="footer.cookie_policy">Cookie Policy</a>
+        <a href="/en/pages/cookies.html#settings" data-i18n="footer.cookie_settings">Cookie Settings</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.contact">Contact</h4>
+        <a href="mailto:n.khamash@prunex.ai">n.khamash@prunex.ai</a>
+        <a href="https://www.linkedin.com/company/prunex" target="_blank" rel="noopener noreferrer" data-i18n="footer.linkedin">LinkedIn</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span data-i18n-html="footer.copyright">2026 Prunex. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="/en/pages/privacy.html">Privacy</a>
+        <a href="/en/pages/cookies.html">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+  <!-- Cookie Banner -->
+  <!-- Prunex Cookie Banner Component -->
+<div class="cookie-banner" role="dialog" aria-label="Cookie consent">
+  <div class="cookie-banner-inner">
+    <p><span data-i18n="cookie_banner.text">We use cookies to improve your experience. By continuing to visit this site you agree to our use of cookies.</span> <a href="/en/pages/cookies.html" data-i18n="cookie_banner.learn_more">Learn more</a>.</p>
+    <div class="cookie-banner-actions">
+      <button class="btn btn-sm" id="cookie-decline" data-i18n="cookie_banner.decline">Decline</button>
+      <button class="btn btn-primary btn-sm" id="cookie-accept" data-i18n="cookie_banner.accept">Accept</button>
+    </div>
+  </div>
+</div>
+
+
+  <script src="/resources/js/components.js"></script>
+  <script src="/resources/js/i18n.js"></script>
+  <script src="/resources/js/main.js"></script>
+</body>
+
+</html>

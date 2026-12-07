@@ -26,7 +26,8 @@
     "cookie_settings": "Cookie-Einstellungen",
     "linkedin": "LinkedIn",
     "copyright": "2026 Prunex. Alle Rechte vorbehalten.",
-    "ai_act_check": "AI-Act-Check"
+    "ai_act_check": "AI-Act-Check",
+    "inception": "Mitglied im NVIDIA Inception-Programm"
   },
   "cookie_banner": {
     "text": "Wir verwenden Cookies, um Ihre Erfahrung zu verbessern. Durch die weitere Nutzung dieser Website stimmen Sie unserer Verwendung von Cookies zu.",
@@ -698,5 +699,26 @@
       "title": "Cookie-Richtlinie | Prunex",
       "desc": "Welche Cookies prunex.ai verwendet und wie Sie Ihre Einstellungen verwalten."
     }
+  },
+  "kicheck": {
+    "h1": "KI-Check: Wie sicher nutzen Sie generative KI?",
+    "lead": "8 Fragen, 5 Minuten. Sie sehen sofort, wo Sie bei DSGVO und EU AI Act stehen. Es werden keine Daten gespeichert oder gesendet.",
+    "go": "Ergebnis anzeigen",
+    "gapsh": "Ihre wichtigsten Lücken:",
+    "cta": "Prunex schließt diese Lücken mit einem selbst gehosteten KI-Gateway und einer Browser-Erweiterung: Personenbezogene Daten werden vor dem Versand entfernt, und jede Anfrage erzeugt einen prüffähigen Nachweis. Ab Januar nehmen wir fünf Berliner Design-Partner auf (8 Wochen kostenlos).",
+    "book": "20-Minuten-Gespräch buchen",
+    "mail": "Oder schreiben Sie an n.khamash@prunex.ai",
+    "faqh": "Was der Check abdeckt",
+    "f1q": "Was verlangt Art. 50 EU AI Act?",
+    "f1a": "Seit 2. August 2026 müssen Menschen erfahren, dass sie mit einem KI-System interagieren (z. B. Chatbot), und KI-generierte Inhalte müssen maschinenlesbar gekennzeichnet sein. Für Systeme, die vor dem 2. August 2026 auf dem Markt waren, gilt die Kennzeichnungspflicht (Art. 50 Abs. 2) ab 2. Dezember 2026.",
+    "f2q": "Was ist neu an Art. 5 AI Act?",
+    "f2a": "Art. 5 verbietet bestimmte KI-Praktiken, etwa Emotionserkennung am Arbeitsplatz. Mit dem KI-Omnibus (Verordnung (EU) 2026/1744) kommen Verbote für Nudifier-Anwendungen und KI-generierte Missbrauchsdarstellungen hinzu. Unternehmen sollten solche Nutzungen technisch ausschließen und das belegen können.",
+    "f3q": "Ist ChatGPT im Unternehmen DSGVO-konform nutzbar?",
+    "f3a": "Ja, wenn personenbezogene Daten gar nicht erst im Prompt landen oder eine Rechtsgrundlage, ein Auftragsverarbeitungsvertrag und geeignete technische Maßnahmen (Art. 5, 28, 32 DSGVO) vorliegen. Ein KI-Gateway entfernt Namen, IBANs oder Gesundheitsdaten vor dem Versand und protokolliert jede Anfrage.",
+    "f4q": "Was ist Schatten-KI?",
+    "f4a": "Schatten-KI sind KI-Tools, die Mitarbeitende ohne Freigabe nutzen, oft mit privaten Konten. Ohne Überblick können Sie weder die DSGVO noch die KI-Kompetenzpflicht aus Art. 4 AI Act sauber erfüllen.",
+    "f5q": "Wie hilft Prunex?",
+    "f5a": "Prunex ist ein selbst gehostetes KI-Gateway mit Browser-Erweiterung: Es erkennt und schwärzt personenbezogene Daten, setzt KI-Richtlinien in Echtzeit durch, macht Schatten-KI sichtbar und erzeugt einen prüffähigen Audit-Log. Ihre Daten verlassen Ihr Netz nicht.",
+    "foot": "Dieser Check ist eine Orientierung, keine Rechtsberatung. Quellen: Bitkom (Okt. 2025), Verordnung (EU) 2024/1689 und 2026/1744."
   }
 }

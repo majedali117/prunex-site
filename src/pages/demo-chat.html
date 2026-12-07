@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="seo.demo.title">Live-Demo: KI-Chat mit PII-Schutz | Prunex</title>
+  <meta name="description" data-i18n-content="seo.demo.desc" content="Testen Sie live, wie Prunex personenbezogene Daten erkennt und schwärzt, bevor sie ChatGPT, Claude oder Gemini erreichen.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#1a3a2a">
+  <link rel="icon" type="image/png" href="/resources/images/logo.png">
+  <meta property="og:site_name" content="Prunex">
+  <meta property="og:type" content="website">
+  <meta property="og:title" data-i18n-content="seo.demo.title" content="Live-Demo: KI-Chat mit PII-Schutz | Prunex">
+  <meta property="og:description" data-i18n-content="seo.demo.desc" content="Testen Sie live, wie Prunex personenbezogene Daten erkennt und schwärzt, bevor sie ChatGPT, Claude oder Gemini erreichen.">
+  <meta property="og:image" content="https://prunex.ai/resources/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Prunex – KI-Gateway für DSGVO und EU AI Act">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://prunex.ai/resources/images/og-image.png">
+  <link rel="stylesheet" href="../resources/css/styles.css">
+  <style>
+    .chat-demo-wrap {
+      min-height: calc(100vh - 72px);
+      background: linear-gradient(to bottom, var(--gray-50), var(--white));
+      padding: 32px 0 48px;
+    }
+
+    .chat-demo-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .chat-side,
+    .chat-main {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--white);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chat-side {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .demo-warning {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 14px 16px;
+      border: 1px solid #f0cf75;
+      border-radius: var(--radius);
+      background: #fff8dd;
+      color: #6a5000;
+      font-size: 0.875rem;
+      line-height: 1.55;
+    }
+
+    .demo-warning-icon {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+      color: #b98500;
+      margin-top: 2px;
+    }
+
+    .demo-warning a {
+      color: #7a5b00;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .demo-warning a:hover {
+      color: #5c4300;
+    }
+
+    .chat-side h2 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .chat-side p {
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+
+    .llm-options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .llm-option {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      text-align: left;
+      color: var(--text-primary);
+      background: var(--white);
+      transition: border-color var(--transition-fast), background var(--transition-fast), color var(--transition-fast);
+    }
+
+    .llm-option:hover {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .llm-option:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      color: var(--text-muted);
+      background: var(--gray-50);
+    }
+
+    .llm-option:disabled:hover {
+      border-color: var(--border);
+      color: var(--text-muted);
+    }
+
+    .llm-option.active {
+      border-color: var(--green);
+      background: var(--gray-50);
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .guard-note {
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      background: var(--gray-50);
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .chat-main {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      min-height: 72vh;
+      overflow: hidden;
+      height: 72vh;
+      min-height: 0;
+    }
+
+    .chat-main-header {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .chat-main-title {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .chat-main-sub {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .chat-messages {
+      padding: 20px;
+      overflow-y: auto;
+      display: grid;
+      gap: 12px;
+      align-content: start;
+      background: var(--white);
+      min-height: 0;
+    }
+
+    .chat-msg {
+      display: inline-block;
+      width: auto;
+      height: fit-content;
+      max-width: min(80%, 720px);
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .chat-msg-row {
+      display: grid;
+      gap: 4px;
+      justify-items: start;
+    }
+
+    .chat-msg-row.user {
+      justify-items: end;
+    }
+
+    .chat-msg.user {
+      background: var(--green);
+      color: var(--white);
+    }
+
+    .chat-msg.bot {
+      background: var(--gray-100);
+      color: var(--text-primary);
+    }
+
+    .chat-msg.bot.blocked {
+      border: 1px solid #e7bcbc;
+      background: #fff4f4;
+      color: #6e1f1f;
+    }
+
+    .chat-msg-meta {
+      font-size: 0.75rem;
+      line-height: 1.2;
+      color: var(--text-muted);
+      padding: 0 2px;
+    }
+
+    .chat-input-wrap {
+      border-top: 1px solid var(--border);
+      padding: 14px;
+      background: var(--white);
+    }
+
+    .chat-form {
+      display: block;
+    }
+
+    .chat-input-shell {
+      position: relative;
+    }
+
+    .chat-input {
+      display: block;
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 84px 12px 46px;
+      font-size: 0.9375rem;
+      color: var(--text-primary);
+      background: var(--white);
+      min-height: 48px;
+      max-height: 160px;
+      resize: none;
+      line-height: 1.45;
+    }
+
+    .chat-input:focus {
+      border-color: var(--green);
+      outline: none;
+    }
+
+    .chat-input:disabled {
+      background: var(--gray-50);
+      color: var(--text-muted);
+    }
+
+    .chat-input-attach {
+      position: absolute;
+      left: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      color: var(--text-primary);
+      background: var(--gray-100);
+      transition: background var(--transition-fast), color var(--transition-fast), opacity var(--transition-fast);
+    }
+
+    .chat-input-attach:hover {
+      background: var(--gray-200);
+      color: var(--green);
+    }
+
+    .chat-input-attach:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .chat-input-send {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      color: var(--white);
+      background: var(--green);
+      transition: background var(--transition-fast), opacity var(--transition-fast);
+    }
+
+    .chat-input-send:hover {
+      background: var(--green-800);
+    }
+
+    .chat-input-send:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 1024px) {
+      .chat-demo-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .chat-main {
+        min-height: 68vh;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="chat-demo-wrap">
+    <div class="container">
+      <div class="chat-demo-grid">
+        <aside class="chat-side reveal">
+          <div class="demo-warning" role="note" aria-label="Demo limitation notice">
+            <svg class="demo-warning-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M12 2 1 21h22L12 2zm0 5.7 6.37 11.3H5.63L12 7.7zM11 10v4h2v-4zm0 5.5v2h2v-2z"></path>
+            </svg>
+            <div data-i18n-html="demo.warning_notice">
+              This demo has limited features. For a full walkthrough, <a href="contact.html">contact us</a>.
+            </div>
+          </div>
+
+          <div>
+            <div class="llm-options" id="llm-options">
+              <button type="button" class="llm-option active" data-llm="Kimi 2.5">Kimi 2.5</button>
+              <button type="button" class="llm-option" data-llm="ChatGPT" disabled>ChatGPT</button>
+              <button type="button" class="llm-option" data-llm="Gemini" disabled>Gemini</button>
+              <button type="button" class="llm-option" data-llm="Claude" disabled>Claude</button>
+            </div>
+          </div>
+
+          <div class="guard-note" data-i18n="demo.guard_note">
+            Messages containing sensitive data are blocked before reaching the model.
+          </div>
+        </aside>
+
+        <section class="chat-main reveal reveal-delay-1" aria-label="AI chat demo">
+          <div class="chat-main-header">
+            <div>
+              <div class="chat-main-title" data-i18n="demo.chat_title">Prunex AI Chat Demo</div>
+              <div class="chat-main-sub" id="chat-status" data-i18n="demo.chat_status_default">Choose a model to begin</div>
+            </div>
+            <button type="button" class="btn text-sm" id="clear-chat" data-i18n="demo.clear_chat">Clear chat</button>
+          </div>
+
+          <div class="chat-messages" id="chat-messages"></div>
+
+          <div class="chat-input-wrap">
+            <form class="chat-form" id="chat-form">
+              <div class="chat-input-shell">
+                <input id="chat-file-input" type="file" hidden>
+                <textarea
+                  id="chat-input"
+                  class="chat-input"
+                  placeholder="Select a model first..."
+                  autocomplete="off"
+                  rows="1"
+                  disabled
+                ></textarea>
+                <button type="button" class="chat-input-attach" id="chat-attach" aria-label="Attach file" disabled>
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <path fill="currentColor" d="M19 11H13V5h-2v6H5v2h6v6h2v-6h6z"></path>
+                  </svg>
+                </button>
+                <button type="submit" class="chat-input-send" id="chat-send" aria-label="Send message" disabled>
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <path fill="currentColor" d="M4 12h12.17l-4.58 4.59L13 18l7-7-7-7-1.41 1.41L16.17 10H4z"></path>
+                  </svg>
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <div id="site-cookie-banner"></div>
+
+  <script src="../resources/js/components.js"></script>
+  <script src="../resources/js/i18n.js"></script>
+  <script src="../resources/js/main.js"></script>
+  <script>
+    (function () {
+      const COMPLIANCE_GATEWAY_URL = 'https://majedali-hf-prunex.hf.space/v1/llm/completions';
+
+      const chatForm = document.getElementById('chat-form');
+      const chatInput = document.getElementById('chat-input');
+      const chatSend = document.getElementById('chat-send');
+      const chatAttach = document.getElementById('chat-attach');
+      const chatFileInput = document.getElementById('chat-file-input');
+      const chatMessages = document.getElementById('chat-messages');
+      const llmOptionsWrap = document.getElementById('llm-options');
+      const llmButtons = llmOptionsWrap ? llmOptionsWrap.querySelectorAll('.llm-option') : [];
+      const chatStatus = document.getElementById('chat-status');
+      const clearChat = document.getElementById('clear-chat');
+
+      if (!chatForm || !chatInput || !chatSend || !chatAttach || !chatFileInput || !chatMessages || !llmOptionsWrap || !chatStatus || !clearChat) return;
+
+      const t = (key) => window.i18n ? window.i18n.t(key) : key;
+      const formatText = (key, replacements) => {
+        let text = t(key);
+        if (!replacements) return text;
+        Object.keys(replacements).forEach((name) => {
+          text = text.replace(`{${name}}`, replacements[name]);
+        });
+        return text;
+      };
+      let selectedLlm = 'Kimi 2.5';
+      let isSending = false;
+      let runtimeSessionId = createRuntimeSessionId();
+
+      const formatResponseTime = (durationMs) => {
+        if (typeof durationMs !== 'number' || Number.isNaN(durationMs) || durationMs < 0) return '';
+        if (durationMs < 1000) return `${Math.round(durationMs)} ms`;
+        return `${(durationMs / 1000).toFixed(2)} s`;
+      };
+
+      const addMessage = (text, type, blocked, metaText) => {
+        const row = document.createElement('div');
+        row.className = `chat-msg-row ${type}`;
+
+        const msg = document.createElement('div');
+        msg.className = `chat-msg ${type}${blocked ? ' blocked' : ''}`;
+        msg.textContent = text;
+        row.appendChild(msg);
+
+        if (metaText) {
+          const meta = document.createElement('div');
+          meta.className = 'chat-msg-meta';
+          meta.textContent = metaText;
+          row.appendChild(meta);
+        }
+
+        chatMessages.appendChild(row);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      };
+
+      function createRuntimeSessionId() {
+        const seed = `${Date.now().toString(36)}${Math.random().toString(36).slice(2)}${Math.random().toString(36).slice(2)}`;
+        return (seed + 'ollamachatsessionseedvalue').slice(0, 48);
+      }
+
+      const setChatEnabled = (enabled) => {
+        const interactive = enabled && !isSending;
+        chatInput.disabled = !interactive;
+        chatSend.disabled = !interactive;
+        chatAttach.disabled = !interactive;
+        chatInput.placeholder = enabled ? `${t('demo.placeholder_active')} ${selectedLlm}...` : t('demo.placeholder_default');
+      };
+
+      const autoResizeInput = () => {
+        chatInput.style.height = 'auto';
+        chatInput.style.height = `${Math.min(chatInput.scrollHeight, 160)}px`;
+      };
+
+      const setBusy = (busy) => {
+        isSending = busy;
+        setChatEnabled(Boolean(selectedLlm));
+        chatStatus.textContent = busy ? `${t('demo.chat_status_sending')}` : `${t('demo.chat_status_using')} ${selectedLlm}`;
+      };
+
+      const cleanResponse = (value) => {
+        const asString = typeof value === 'string' ? value : JSON.stringify(value);
+        let cleanText = asString.replace(/<thinking>.*?<\/thinking>/gs, '');
+        cleanText = cleanText.replace(/<invocation>.*?<\/invocation>/gs, '');
+        return cleanText.trim();
+      };
+
+      const formatGatewayError = (status, rawText) => {
+        let parsed;
+
+        try {
+          parsed = JSON.parse(rawText);
+        } catch (error) {
+          parsed = null;
+        }
+
+        const detail = parsed && parsed.detail ? parsed.detail : null;
+        const policyName =
+          (detail && typeof detail === 'object' && detail.blocking_policy) ||
+          (parsed && parsed.blocking_policy) ||
+          null;
+
+        if (status === 400) {
+          return policyName
+            ? formatText('demo.gateway_error_blocked_policy', { policy: policyName })
+            : t('demo.gateway_error_blocked');
+        }
+
+        return formatText('demo.gateway_error_generic', { status: String(status) });
+      };
+
+      const precheckCompliance = async (prompt, userId) => {
+        const startedAt = performance.now();
+        const response = await fetch(COMPLIANCE_GATEWAY_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            prompt,
+            user_id: userId,
+            response_mode: 'llm',
+            metadata: {
+              max_tokens: 64
+            },
+            input_mode: 'enforce'
+          })
+        });
+        const rawText = await response.text();
+        const responseTimeMs = performance.now() - startedAt;
+
+        if (!response.ok) {
+          const error = new Error(formatGatewayError(response.status, rawText));
+          error.responseTimeMs = responseTimeMs;
+          throw error;
+        }
+
+        const body = JSON.parse(rawText);
+        return {
+          responseTimeMs,
+          body
+        };
+      };
+
+      const sendMessage = async (prompt, sessionId) => {
+        const { body: gatewayResponse, responseTimeMs } = await precheckCompliance(prompt, sessionId);
+
+        return {
+          blocked: gatewayResponse.status !== 'ALLOWED',
+          message: cleanResponse(gatewayResponse.content || 'No response received from compliance gateway.'),
+          responseTimeMs
+        };
+      };
+
+      llmButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          if (button.disabled) return;
+          selectedLlm = button.getAttribute('data-llm');
+          llmButtons.forEach((btn) => btn.classList.toggle('active', btn === button));
+          chatStatus.textContent = `${t('demo.chat_status_using')} ${selectedLlm}`;
+          setChatEnabled(true);
+          chatInput.focus();
+        });
+      });
+
+      chatForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const message = chatInput.value.trim();
+        if (!selectedLlm) {
+          addMessage(t('demo.select_first'), 'bot');
+          return;
+        }
+        if (!message) return;
+
+        addMessage(message, 'user');
+        chatInput.value = '';
+        autoResizeInput();
+
+        setBusy(true);
+
+        try {
+          const result = await sendMessage(message, runtimeSessionId);
+          addMessage(result.message || t('demo.no_response'), 'bot', result.blocked, formatResponseTime(result.responseTimeMs));
+        } catch (error) {
+          const errorMessage = error instanceof Error ? error.message : t('demo.error_sending');
+          const responseTimeMs =
+            error && typeof error === 'object' && 'responseTimeMs' in error ? error.responseTimeMs : null;
+          addMessage(errorMessage, 'bot', true, formatResponseTime(responseTimeMs));
+        } finally {
+          setBusy(false);
+          chatInput.focus();
+        }
+      });
+
+      chatInput.addEventListener('input', autoResizeInput);
+
+      chatInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          chatForm.requestSubmit();
+        }
+      });
+
+      chatAttach.addEventListener('click', () => {
+        if (chatAttach.disabled) return;
+        chatFileInput.click();
+      });
+
+      chatFileInput.addEventListener('change', () => {
+        const file = chatFileInput.files && chatFileInput.files[0];
+        if (!file) return;
+        addMessage(`${t('demo.attachment_selected')} ${file.name}`, 'user');
+        addMessage(t('demo.attachment_reply'), 'bot');
+        chatFileInput.value = '';
+      });
+
+      clearChat.addEventListener('click', () => {
+        chatMessages.innerHTML = '';
+        runtimeSessionId = createRuntimeSessionId();
+      });
+
+      // Defer initialization until i18n is ready
+      let initialized = false;
+      const doInit = () => {
+        if (!initialized) {
+          initialized = true;
+          chatStatus.textContent = `${t('demo.chat_status_using')} ${selectedLlm}`;
+          setChatEnabled(true);
+          autoResizeInput();
+        }
+      };
+
+      // Listen for language changes to re-render UI text
+      document.addEventListener('languageChanged', () => {
+        if (!initialized) {
+          doInit();
+        } else {
+          chatStatus.textContent = selectedLlm ? `${t('demo.chat_status_using')} ${selectedLlm}` : t('demo.chat_status_default');
+          setChatEnabled(!!selectedLlm);
+        }
+      });
+
+      // Fallback: if i18n already loaded, init immediately
+      if (window.i18n && window.i18n.t('demo.welcome_msg') !== 'demo.welcome_msg') {
+        doInit();
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,5 +1,6 @@
+<!-- Built by tools/build.mjs from src/pages/blog/repeated-token-attack-chatgpt.html. Edit the template, not this file. -->
 <!DOCTYPE html>
-<html lang="en" data-content-lang="en">
+<html data-static-lang="en" lang="en" data-content-lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -70,7 +71,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="../../resources/css/styles.css">
+  <link rel="stylesheet" href="/resources/css/styles.css">
   <style>
     .blog-article { max-width: 740px; margin: 0 auto; padding: 0 24px; }
     .blog-article-header { margin-bottom: 48px; padding-bottom: 32px; border-bottom: 1px solid var(--border); }
@@ -107,12 +108,46 @@
   </style>
 </head>
 <body>
-  <div id="site-header"></div>
+  <!-- Prunex Header Component -->
+<header class="header">
+  <div class="container">
+    <div class="header-inner">
+      <a href="/en/" class="logo" aria-label="Prunex Home">
+        <div class="logo-mark" aria-hidden="true"><img src="/resources/images/logo.png" alt="Prunex"></div>
+        <span>Prunex</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/en/pages/about.html" data-i18n="header.about">About</a>
+        <a href="/en/pages/offerings.html" data-i18n="header.offerings">Offerings</a>
+        <a href="/en/pages/demo-chat.html" data-i18n="header.demo">Demo</a>
+        <a href="/en/pages/blog.html" data-i18n="header.blog">Blog</a>
+        <a href="/en/pages/contact.html" data-i18n="header.contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switcher">
+          <a href="/pages/blog.html" lang="de" hreflang="de" data-lang="de" class="lang-btn">DE</a>
+          <a aria-current="true" href="/en/pages/blog.html" lang="en" hreflang="en" data-lang="en" class="lang-btn active">EN</a>
+        </div>
+        <a href="/en/pages/assessment.html" class="btn btn-primary" data-i18n="header.cta">Free Compliance Assessment</a>
+        <button class="menu-toggle" aria-label="Toggle menu"><span></span></button>
+      </div>
+    </div>
+  </div>
+  <div class="mobile-nav">
+    <a href="/en/pages/about.html" data-i18n="header.about">About</a>
+    <a href="/en/pages/offerings.html" data-i18n="header.offerings">Offerings</a>
+    <a href="/en/pages/demo-chat.html" data-i18n="header.demo">Demo</a>
+    <a href="/en/pages/blog.html" data-i18n="header.blog">Blog</a>
+    <a href="/en/pages/contact.html" data-i18n="header.contact">Contact</a>
+    <a href="/en/pages/why-prunex.html" data-i18n="header.why_prunex">Why Prunex</a>
+  </div>
+</header>
+
 
   <main>
     <section class="hero" style="padding-bottom: 40px;">
       <div class="blog-article">
-        <a href="../blog.html" style="font-size: 0.8125rem; color: var(--text-muted); display: inline-flex; align-items: center; gap: 6px; margin-bottom: 32px;">&larr; Back to Blog</a>
+        <a href="/en/pages/blog.html" style="font-size: 0.8125rem; color: var(--text-muted); display: inline-flex; align-items: center; gap: 6px; margin-bottom: 32px;">← Back to Blog</a>
 
         <div class="blog-article-header reveal">
           <div class="blog-article-label">Research</div>
@@ -200,8 +235,8 @@
 
         <!-- Navigation -->
         <div class="blog-nav">
-          <a href="samsung-chatgpt-data-leak.html">&larr; Prev: Samsung Data Leak</a>
-          <a href="../blog.html">All articles &rarr;</a>
+          <a href="/pages/blog/samsung-chatgpt-data-leak.html">← Prev: Samsung Data Leak</a>
+          <a href="/en/pages/blog.html">All articles →</a>
         </div>
 
       </div>
@@ -213,17 +248,73 @@
         <div class="cta-block reveal">
           <h2>Protect your enterprise from AI data extraction</h2>
           <p>See how Prunex provides real-time output governance to prevent training data leakage and ensure compliance.</p>
-          <a href="../contact.html" class="btn btn-primary btn-lg">Request a Demo <span class="arrow">&rarr;</span></a>
+          <a href="/en/pages/contact.html" class="btn btn-primary btn-lg">Request a Demo <span class="arrow">→</span></a>
         </div>
       </div>
     </section>
 
   </main>
-  <div id="site-footer"></div>
-  <div id="site-cookie-banner"></div>
+  <!-- Prunex Footer Component -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="logo-mark" aria-hidden="true"><img src="/resources/images/logo.png" alt="Prunex"></div>
+          <span>Prunex</span>
+        </div>
+        <p data-i18n="footer.brand_desc">The governance gateway for AI tools, agents, and LLMs, preventing leakage, producing proof, and enabling responsible AI.</p>
+        <p class="footer-inception"><a href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener noreferrer" data-i18n="footer.inception">Member of NVIDIA Inception</a></p>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.company">Company</h4>
+        <a href="/en/pages/about.html" data-i18n="footer.about">About</a>
+        <a href="/en/pages/offerings.html" data-i18n="footer.offerings">Offerings</a>
+        <a href="/en/pages/why-prunex.html" data-i18n="footer.why_prunex">Why Prunex</a>
+        <a href="/en/pages/contact.html" data-i18n="footer.contact_link">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.resources">Resources</h4>
+        <a href="/en/pages/demo-chat.html" data-i18n="footer.demo">Demo</a>
+        <a href="/en/pages/assessment.html" data-i18n="footer.compliance_assessment">Compliance Assessment</a>
+        <a href="/en/pages/ki-check.html" data-i18n="footer.ai_act_check">AI Act check</a>
+        <a href="/en/pages/blog.html" data-i18n="footer.blog">Blog</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.legal">Legal</h4>
+        <a href="/en/pages/privacy.html" data-i18n="footer.privacy_policy">Privacy Policy</a>
+        <a href="/en/pages/cookies.html" data-i18n="footer.cookie_policy">Cookie Policy</a>
+        <a href="/en/pages/cookies.html#settings" data-i18n="footer.cookie_settings">Cookie Settings</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.contact">Contact</h4>
+        <a href="mailto:n.khamash@prunex.ai">n.khamash@prunex.ai</a>
+        <a href="https://www.linkedin.com/company/prunex" target="_blank" rel="noopener noreferrer" data-i18n="footer.linkedin">LinkedIn</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span data-i18n-html="footer.copyright">2026 Prunex. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="/en/pages/privacy.html">Privacy</a>
+        <a href="/en/pages/cookies.html">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+  <!-- Prunex Cookie Banner Component -->
+<div class="cookie-banner" role="dialog" aria-label="Cookie consent">
+  <div class="cookie-banner-inner">
+    <p><span data-i18n="cookie_banner.text">We use cookies to improve your experience. By continuing to visit this site you agree to our use of cookies.</span> <a href="/en/pages/cookies.html" data-i18n="cookie_banner.learn_more">Learn more</a>.</p>
+    <div class="cookie-banner-actions">
+      <button class="btn btn-sm" id="cookie-decline" data-i18n="cookie_banner.decline">Decline</button>
+      <button class="btn btn-primary btn-sm" id="cookie-accept" data-i18n="cookie_banner.accept">Accept</button>
+    </div>
+  </div>
+</div>
 
-  <script src="../../resources/js/components.js"></script>
-  <script src="../../resources/js/i18n.js"></script>
-  <script src="../../resources/js/main.js"></script>
+
+  <script src="/resources/js/components.js"></script>
+  <script src="/resources/js/i18n.js"></script>
+  <script src="/resources/js/main.js"></script>
 </body>
 </html>
