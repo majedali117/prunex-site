@@ -7,7 +7,10 @@
  *   2. Add data-i18n-html="key" to translate innerHTML (for content with links/spans)
  *   3. Add data-i18n-placeholder="key" for input placeholders
  *   4. Add data-i18n-label="key" for aria-labels
- *   5. Use window.i18n.t('key') in JS for programmatic translations
+ *   5. Add data-i18n-content="key" to <meta> tags (description, og:*)
+ *   6. Use window.i18n.t('key') in JS for programmatic translations
+ *
+ * Language comes from ?lang=de|en first, then localStorage, then German.
  *
  * The engine loads after componentsLoaded event, so shared components are translated too.
  */
@@ -15,16 +18,66 @@
   'use strict';
 
   const DEFAULT_LANG = 'de';
+  const SUPPORTED = ['de', 'en'];
   const STORAGE_KEY = 'prunex_lang';
+  const SITE_ORIGIN = 'https://prunex.ai';
   let translations = {};
   let currentLang = DEFAULT_LANG;
 
-  function getSavedLang() {
+  // ?lang=de|en in the URL wins, so each language has its own crawlable URL
+  // (used by hreflang and the sitemap). Then the visitor's saved choice.
+  function getUrlLang() {
     try {
-      return localStorage.getItem(STORAGE_KEY) || DEFAULT_LANG;
+      var lang = new URLSearchParams(window.location.search).get('lang');
+      return SUPPORTED.indexOf(lang) !== -1 ? lang : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function getSavedLang() {
+    var fromUrl = getUrlLang();
+    if (fromUrl) return fromUrl;
+    try {
+      var saved = localStorage.getItem(STORAGE_KEY);
+      return SUPPORTED.indexOf(saved) !== -1 ? saved : DEFAULT_LANG;
     } catch (e) {
       return DEFAULT_LANG;
     }
+  }
+
+  // Pages whose body is written in one language only (blog articles) set
+  // <html data-content-lang="en">; their lang attribute and canonical stay fixed.
+  function contentLang() {
+    return document.documentElement.getAttribute('data-content-lang');
+  }
+
+  // Canonical: the German (default) version is the bare URL, English is ?lang=en.
+  function updateCanonical() {
+    if (contentLang()) return;
+    var url = SITE_ORIGIN + window.location.pathname.replace(/index\.html$/, '');
+    if (currentLang !== DEFAULT_LANG) url += '?lang=' + currentLang;
+    var link = document.querySelector('link[rel="canonical"]');
+    if (!link) {
+      link = document.createElement('link');
+      link.rel = 'canonical';
+      document.head.appendChild(link);
+    }
+    link.href = url;
+    var og = document.querySelector('meta[property="og:url"]');
+    if (og) og.setAttribute('content', url);
+  }
+
+  // Keep ?lang in the address bar after a switch, so a shared link opens in
+  // the same language.
+  function updateUrlParam() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      if (currentLang === DEFAULT_LANG) params.delete('lang');
+      else params.set('lang', currentLang);
+      var q = params.toString();
+      history.replaceState(null, '', window.location.pathname + (q ? '?' + q : '') + window.location.hash);
+    } catch (e) { /* silent */ }
   }
 
   function saveLang(lang) {
@@ -96,8 +149,18 @@
       if (val !== key) el.setAttribute('aria-label', val);
     });
 
+    // <title> and meta tags (description, og:title, og:description)
+    document.querySelectorAll('[data-i18n-content]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n-content');
+      var val = t(key);
+      if (val !== key) el.setAttribute('content', val);
+    });
+
     // Update html lang attribute
-    document.documentElement.lang = currentLang;
+    document.documentElement.lang = contentLang() || currentLang;
+    var ogLocale = document.querySelector('meta[property="og:locale"]');
+    if (ogLocale && !contentLang()) ogLocale.setAttribute('content', currentLang === 'de' ? 'de_DE' : 'en_GB');
+    updateCanonical();
 
     // Update switcher button state
     updateSwitcherUI();
@@ -115,6 +178,7 @@
     if (lang === currentLang && Object.keys(translations).length > 0) return;
     currentLang = lang;
     saveLang(lang);
+    updateUrlParam();
     translations = await loadTranslations(lang);
     applyTranslations();
     // Dispatch event for dynamic components (assessment, demo chat)
@@ -132,6 +196,7 @@
 
   async function init() {
     currentLang = getSavedLang();
+    if (getUrlLang()) saveLang(currentLang);
     translations = await loadTranslations(currentLang);
     applyTranslations();
     initSwitcher();

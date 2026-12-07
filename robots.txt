@@ -1,0 +1,25 @@
+# robots.txt for https://prunex.ai
+# Everything is public. Search engines and AI assistants may crawl the whole
+# site: being cited by ChatGPT, Claude, Perplexity and Google AI answers is
+# part of how buyers find us. Shared components (resources/) must stay
+# crawlable, because the header, footer and translations load from there.
+
+User-agent: *
+Allow: /
+Disallow: /.sfdx/
+
+# AI search and assistant crawlers (explicitly welcome)
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+Allow: /
+Disallow: /.sfdx/
+
+Sitemap: https://prunex.ai/sitemap.xml
