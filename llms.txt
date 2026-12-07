@@ -1,0 +1,39 @@
+# Prunex
+
+> Prunex is a self-hosted AI compliance gateway for companies in Germany, Austria, Switzerland and the rest of the EU. It sits between employees, internal apps and large language models (ChatGPT, Microsoft Copilot, Claude, Gemini, Mistral and others), detects and redacts personal data before it leaves the company, enforces AI usage policies, makes shadow AI visible, and keeps an audit-ready log as evidence for the GDPR (DSGVO) and the EU AI Act.
+
+Key facts:
+
+- Deployment: self-hosted in the customer's own infrastructure (Docker or Kubernetes). Prompts, files and logs stay in the customer's network. An optional hosted control plane distributes signed policy releases; only release and health data go back to it.
+- Coverage: API traffic from apps and agents (OpenAI-compatible gateway) and browser use of ChatGPT, Claude, Gemini, Copilot, Perplexity, DeepSeek, Mistral, Grok and Poe through the Prunex Guard browser extension.
+- Detection: personal data in German and English (names, addresses, IBANs, tax and social-security IDs, health data and more), in text, PDFs and images (OCR).
+- Regulation: GDPR Art. 5, 28 and 32; EU AI Act Art. 4 (AI literacy), Art. 5 (prohibited practices, including the nudifier and CSAM bans added by Regulation (EU) 2026/1744) and Art. 50 (transparency, applies from 2 August 2026).
+- Languages: the website and product are available in German (default) and English. Add `?lang=en` to any page URL for English.
+- Contact: n.khamash@prunex.ai · https://www.linkedin.com/company/prunex
+
+## Product
+
+- [Offerings](https://prunex.ai/pages/offerings.html?lang=en): what the gateway does — policy control, compliance mapping, responsible-AI oversight and auditability.
+- [Why Prunex](https://prunex.ai/pages/why-prunex.html?lang=en): self-hosted, policy-first, provable AI governance.
+- [Live demo](https://prunex.ai/pages/demo-chat.html?lang=en): chat with an LLM and watch personal data get redacted before it is sent.
+
+## Free tools
+
+- [EU AI Act & GDPR check](https://prunex.ai/pages/ki-check.html?lang=en): 8 questions, 5 minutes, covering AI Act Art. 4, 5 and 50 and GDPR use of ChatGPT. Nothing is stored.
+- [Compliance readiness assessment](https://prunex.ai/pages/assessment.html?lang=en): readiness score across 13 frameworks including the EU AI Act, GDPR and ISO/IEC 42001.
+
+## Blog
+
+- [The ChatGPT bug that exposed user payment data (2023)](https://prunex.ai/pages/blog/chatgpt-data-leak-2023.html)
+- [How Samsung employees leaked source code to ChatGPT](https://prunex.ai/pages/blog/samsung-chatgpt-data-leak.html)
+- [The repeated-token attack that extracted training data from ChatGPT](https://prunex.ai/pages/blog/repeated-token-attack-chatgpt.html)
+
+## Company
+
+- [About Prunex](https://prunex.ai/pages/about.html?lang=en)
+- [Contact and demo requests](https://prunex.ai/pages/contact.html?lang=en)
+
+## Optional
+
+- [Privacy policy](https://prunex.ai/pages/privacy.html?lang=en)
+- [Cookie policy](https://prunex.ai/pages/cookies.html?lang=en)

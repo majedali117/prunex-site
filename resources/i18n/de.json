@@ -25,7 +25,8 @@
     "cookie_policy": "Cookie-Richtlinie",
     "cookie_settings": "Cookie-Einstellungen",
     "linkedin": "LinkedIn",
-    "copyright": "2026 Prunex. Alle Rechte vorbehalten."
+    "copyright": "2026 Prunex. Alle Rechte vorbehalten.",
+    "ai_act_check": "AI-Act-Check"
   },
   "cookie_banner": {
     "text": "Wir verwenden Cookies, um Ihre Erfahrung zu verbessern. Durch die weitere Nutzung dieser Website stimmen Sie unserer Verwendung von Cookies zu.",
@@ -651,5 +652,51 @@
     "marketing_title": "Marketing-Cookies",
     "marketing_desc": "Werden verwendet, um relevante Werbung anzuzeigen und die Kampagnenleistung zu verfolgen.",
     "save_prefs": "Einstellungen speichern"
+  },
+  "seo": {
+    "home": {
+      "title": "KI-Gateway für DSGVO & EU AI Act | Prunex",
+      "desc": "Prunex ist das selbst gehostete KI-Gateway für ChatGPT, Copilot & LLMs: personenbezogene Daten schwärzen, Schatten-KI stoppen, AI-Act-Nachweise erzeugen."
+    },
+    "about": {
+      "title": "Über Prunex – KI-Compliance aus Europa",
+      "desc": "Prunex macht KI-Richtlinien zur Laufzeit durchsetzbar: Wir helfen Unternehmen im DACH-Raum, generative KI DSGVO- und AI-Act-konform zu nutzen."
+    },
+    "offerings": {
+      "title": "KI-Compliance-Gateway: Funktionen | Prunex",
+      "desc": "PII-Schwärzung, Richtlinien für LLMs, Audit-Log, Schatten-KI-Erkennung und AI-Act-Kennzeichnung: das Prunex-Gateway läuft in Ihrer eigenen Infrastruktur."
+    },
+    "why_prunex": {
+      "title": "Warum Prunex? Selbst gehostet, nachweisbar",
+      "desc": "Daten bleiben in Ihrem Netz, Richtlinien greifen in Echtzeit und jede KI-Anfrage ist prüfbar. Darum setzen Unternehmen auf Prunex für KI-Governance."
+    },
+    "contact": {
+      "title": "Kontakt & Demo anfragen | Prunex",
+      "desc": "Sprechen Sie mit uns über DSGVO-konforme KI-Nutzung und den EU AI Act. Demo anfragen oder Design-Partner werden."
+    },
+    "assessment": {
+      "title": "Kostenloser KI-Compliance-Check (13 Standards) | Prunex",
+      "desc": "Wie bereit ist Ihr Unternehmen für EU AI Act, DSGVO, ISO 42001 & Co.? Kostenlose Bewertung in unter 10 Minuten, mit persönlichem Ergebnis."
+    },
+    "ki_check": {
+      "title": "AI-Act- & DSGVO-Check für generative KI | Prunex",
+      "desc": "8 Fragen, 5 Minuten: Prüfen Sie, ob Ihr Unternehmen ChatGPT & Co. DSGVO-konform nutzt und Art. 4, Art. 5 und Art. 50 AI Act erfüllt. Kostenlos, ohne Anmeldung."
+    },
+    "blog": {
+      "title": "Blog: KI-Datenlecks, DSGVO & AI Act | Prunex",
+      "desc": "Analysen zu KI-Datenlecks, Schatten-KI, DSGVO und EU AI Act: was Unternehmen aus echten Vorfällen mit ChatGPT & Co. lernen können."
+    },
+    "demo": {
+      "title": "Live-Demo: KI-Chat mit PII-Schutz | Prunex",
+      "desc": "Testen Sie live, wie Prunex personenbezogene Daten erkennt und schwärzt, bevor sie ChatGPT, Claude oder Gemini erreichen."
+    },
+    "privacy": {
+      "title": "Datenschutzerklärung | Prunex",
+      "desc": "Wie Prunex personenbezogene Daten auf dieser Website verarbeitet und schützt."
+    },
+    "cookies": {
+      "title": "Cookie-Richtlinie | Prunex",
+      "desc": "Welche Cookies prunex.ai verwendet und wie Sie Ihre Einstellungen verwalten."
+    }
   }
 }

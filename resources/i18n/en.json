@@ -25,7 +25,8 @@
     "cookie_policy": "Cookie Policy",
     "cookie_settings": "Cookie Settings",
     "linkedin": "LinkedIn",
-    "copyright": "2026 Prunex. All rights reserved."
+    "copyright": "2026 Prunex. All rights reserved.",
+    "ai_act_check": "AI Act check"
   },
   "cookie_banner": {
     "text": "We use cookies to improve your experience. By continuing to visit this site you agree to our use of cookies.",
@@ -651,5 +652,51 @@
     "marketing_title": "Marketing Cookies",
     "marketing_desc": "Used to deliver relevant advertisements and track campaign performance.",
     "save_prefs": "Save Preferences"
+  },
+  "seo": {
+    "home": {
+      "title": "AI Gateway for GDPR & the EU AI Act | Prunex",
+      "desc": "Prunex is the self-hosted AI compliance gateway for ChatGPT, Copilot and LLMs: redact personal data, stop shadow AI and produce EU AI Act evidence."
+    },
+    "about": {
+      "title": "About Prunex – AI compliance from Europe",
+      "desc": "Prunex turns AI policies into runtime controls, helping companies in Germany and the EU use generative AI in line with GDPR and the AI Act."
+    },
+    "offerings": {
+      "title": "AI Compliance Gateway: Features | Prunex",
+      "desc": "PII redaction, LLM usage policies, audit logs, shadow AI discovery and AI Act labelling: the Prunex gateway runs in your own infrastructure."
+    },
+    "why_prunex": {
+      "title": "Why Prunex? Self-hosted, provable AI governance",
+      "desc": "Data stays in your network, policies apply in real time and every AI request is auditable. Why companies choose Prunex for AI governance."
+    },
+    "contact": {
+      "title": "Contact & request a demo | Prunex",
+      "desc": "Talk to us about GDPR-compliant AI use and the EU AI Act. Request a demo or join the design partner programme."
+    },
+    "assessment": {
+      "title": "Free AI compliance assessment (13 frameworks) | Prunex",
+      "desc": "How ready are you for the EU AI Act, GDPR, ISO 42001 and more? A free readiness score in under 10 minutes."
+    },
+    "ki_check": {
+      "title": "EU AI Act & GDPR check for generative AI | Prunex",
+      "desc": "8 questions, 5 minutes: check whether your company uses ChatGPT and other AI tools in line with GDPR and Art. 4, 5 and 50 of the AI Act. Free, no sign-up."
+    },
+    "blog": {
+      "title": "Blog: AI data leaks, GDPR & the AI Act | Prunex",
+      "desc": "Analysis of AI data leaks, shadow AI, GDPR and the EU AI Act: what companies can learn from real incidents with ChatGPT and other tools."
+    },
+    "demo": {
+      "title": "Live demo: AI chat with PII protection | Prunex",
+      "desc": "See live how Prunex detects and redacts personal data before it reaches ChatGPT, Claude or Gemini."
+    },
+    "privacy": {
+      "title": "Privacy policy | Prunex",
+      "desc": "How Prunex processes and protects personal data on this website."
+    },
+    "cookies": {
+      "title": "Cookie policy | Prunex",
+      "desc": "Which cookies prunex.ai uses and how to manage your preferences."
+    }
   }
 }
