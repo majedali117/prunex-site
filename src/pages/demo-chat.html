@@ -346,7 +346,7 @@
         <aside class="chat-side reveal">
           <div class="demo-warning" role="note" aria-label="Demo limitation notice">
             <svg class="demo-warning-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path fill="currentColor" d="M12 2 1 21h22L12 2zm0 5.7 6.37 11.3H5.63L12 7.7zM11 10v4h2v-4zm0 5.5v2h2v-2z"></path>
+              <path fill="currentColor" d="M12 2 1 21h22L12 2zm0 5.7 6.37 11.3H5.63L12 7.7zM11 10v4h2v-4zm0 5.5v2h2v-2z" />
             </svg>
             <div data-i18n-html="demo.warning_notice">
               This demo has limited features. For a full walkthrough, <a href="contact.html">contact us</a>.
@@ -355,10 +355,10 @@
 
           <div>
             <div class="llm-options" id="llm-options">
-              <button type="button" class="llm-option active" data-llm="Kimi 2.5">Kimi 2.5</button>
-              <button type="button" class="llm-option" data-llm="ChatGPT" disabled>ChatGPT</button>
-              <button type="button" class="llm-option" data-llm="Gemini" disabled>Gemini</button>
-              <button type="button" class="llm-option" data-llm="Claude" disabled>Claude</button>
+              <button data-i18n="demo.x1" type="button" class="llm-option active" data-llm="Kimi 2.5">Kimi 2.5</button>
+              <button data-i18n="demo.x2" type="button" class="llm-option" data-llm="ChatGPT" disabled>ChatGPT</button>
+              <button data-i18n="demo.x3" type="button" class="llm-option" data-llm="Gemini" disabled>Gemini</button>
+              <button data-i18n="demo.x4" type="button" class="llm-option" data-llm="Claude" disabled>Claude</button>
             </div>
           </div>
 
@@ -382,22 +382,15 @@
             <form class="chat-form" id="chat-form">
               <div class="chat-input-shell">
                 <input id="chat-file-input" type="file" hidden>
-                <textarea
-                  id="chat-input"
-                  class="chat-input"
-                  placeholder="Select a model first..."
-                  autocomplete="off"
-                  rows="1"
-                  disabled
-                ></textarea>
+                <textarea id="chat-input" class="chat-input" placeholder="Select a model first..." autocomplete="off" rows="1" disabled></textarea>
                 <button type="button" class="chat-input-attach" id="chat-attach" aria-label="Attach file" disabled>
                   <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-                    <path fill="currentColor" d="M19 11H13V5h-2v6H5v2h6v6h2v-6h6z"></path>
+                    <path fill="currentColor" d="M19 11H13V5h-2v6H5v2h6v6h2v-6h6z" />
                   </svg>
                 </button>
                 <button type="submit" class="chat-input-send" id="chat-send" aria-label="Send message" disabled>
                   <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-                    <path fill="currentColor" d="M4 12h12.17l-4.58 4.59L13 18l7-7-7-7-1.41 1.41L16.17 10H4z"></path>
+                    <path fill="currentColor" d="M4 12h12.17l-4.58 4.59L13 18l7-7-7-7-1.41 1.41L16.17 10H4z" />
                   </svg>
                 </button>
               </div>

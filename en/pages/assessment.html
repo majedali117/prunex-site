@@ -1043,14 +1043,14 @@
     <!-- Loading state -->
     <div class="assess-loading" id="assess-loading">
       <div class="assess-spinner"></div>
-      <p style="color: var(--text-muted); font-size: 0.875rem;">Loading assessment...</p>
+      <p data-i18n="assessment.x1" style="color: var(--text-muted); font-size: 0.875rem;">Loading assessment...</p>
     </div>
 
     <!-- Error state -->
     <div class="assess-error" id="assess-error" style="display: none;">
-      <h2>Unable to load assessment</h2>
-      <p>Please refresh the page or try again later.</p>
-      <button class="btn btn-primary" onclick="location.reload()">Retry</button>
+      <h2 data-i18n="assessment.x2">Unable to load assessment</h2>
+      <p data-i18n="assessment.x3">Please refresh the page or try again later.</p>
+      <button data-i18n="assessment.x4" class="btn btn-primary" onclick="location.reload()">Retry</button>
     </div>
 
     <!-- ============================================================
@@ -1072,7 +1072,7 @@
               <div class="assess-stat-label" data-i18n="assessment.stat_questions">Questions</div>
             </div>
             <div class="assess-stat">
-              <div class="assess-stat-value">~10 min</div>
+              <div data-i18n="assessment.x5" class="assess-stat-value">~10 min</div>
               <div class="assess-stat-label" data-i18n="assessment.stat_time">To Complete</div>
             </div>
           </div>
@@ -1106,8 +1106,8 @@
           <span id="fw-count" class="fw-selection-count">0</span> of 3 selected
         </p>
         <div class="fw-actions">
-          <button class="btn btn-ghost" id="btn-fw-back">Back</button>
-          <button class="btn btn-primary" id="btn-fw-next" disabled>Begin Assessment</button>
+          <button data-i18n="assessment.x7" class="btn btn-ghost" id="btn-fw-back">Back</button>
+          <button data-i18n="assessment.x8" class="btn btn-primary" id="btn-fw-next" disabled>Begin Assessment</button>
         </div>
       </div>
     </section>
@@ -1128,7 +1128,7 @@
       <div class="questions-progress" id="questions-progress">
         <div class="questions-progress-inner">
           <div class="progress-info">
-            <button class="btn-ghost" id="btn-q-back" style="padding: 6px 12px; font-size: 0.75rem;">← Back</button>
+            <button data-i18n="assessment.x9" class="btn-ghost" id="btn-q-back" style="padding: 6px 12px; font-size: 0.75rem;">← Back</button>
             <span class="progress-category" id="progress-category"></span>
           </div>
           <div class="progress-bar-container">
@@ -1143,8 +1143,8 @@
       <div class="container" id="questions-container"></div>
       <div class="container">
         <div class="question-nav">
-          <button class="btn btn-ghost" id="btn-q-prev">← Previous</button>
-          <button class="btn btn-primary" id="btn-q-next">Next →</button>
+          <button data-i18n="assessment.x10" class="btn btn-ghost" id="btn-q-prev">← Previous</button>
+          <button data-i18n="assessment.x11" class="btn btn-primary" id="btn-q-next">Next →</button>
         </div>
       </div>
     </section>

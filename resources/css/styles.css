@@ -1458,3 +1458,6 @@ a.lang-btn {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+
+.legal-content .translation-note:empty { display: none; }
+.legal-content .translation-note { font-style: italic; }
