@@ -18,6 +18,7 @@
     "offerings": "Angebot",
     "why_prunex": "Warum Prunex",
     "contact_link": "Kontakt",
+    "partners": "Partner",
     "demo": "Demo",
     "compliance_assessment": "Compliance-Prüfung",
     "blog": "Blog",
@@ -440,6 +441,42 @@
     "opt_rai": "Aufsicht über verantwortungsvolle KI",
     "opt_integration": "Integration ins Unternehmen",
     "opt_general": "Allgemeine Anfrage"
+  },
+  "partners": {
+    "hero_eyebrow": "Partner",
+    "hero_title": "Partner werden",
+    "hero_desc": "Empfehlen Sie Prunex den Mandanten, die Sie ohnehin beraten.",
+    "intro_title": "Platzhalter Überschrift",
+    "intro_p1": "Platzhalter Absatz eins. Dieser Text wird noch ersetzt.",
+    "intro_p2": "Platzhalter Absatz zwei. Dieser Text wird noch ersetzt.",
+    "audience_1": "Externe Datenschutzbeauftragte",
+    "audience_2": "Beraterinnen und Berater für DSGVO und EU AI Act",
+    "audience_3": "Fractional CISOs und Security-Beratung",
+    "audience_4": "Kanzleien mit Schwerpunkt Technologie und Daten",
+    "form_title": "Erzählen Sie uns von Ihrer Praxis",
+    "label_name": "Name <span class=\"required\" aria-hidden=\"true\">*</span>",
+    "label_email": "E-Mail <span class=\"required\" aria-hidden=\"true\">*</span>",
+    "label_company": "Unternehmen oder Kanzlei <span class=\"required\" aria-hidden=\"true\">*</span>",
+    "label_role": "Ihre Rolle <span class=\"required\" aria-hidden=\"true\">*</span>",
+    "label_clients": "Welche Mandanten beraten Sie? <span class=\"required\" aria-hidden=\"true\">*</span>",
+    "ph_name": "Ihr Name",
+    "ph_email": "sie@kanzlei.de",
+    "ph_company": "Name des Unternehmens oder der Kanzlei",
+    "ph_role": "Partnerin, DSB, Beraterin",
+    "ph_clients": "Branche, Größe und Standort",
+    "hint_clients": "Ein oder zwei Sätze genügen.",
+    "err_name": "Bitte geben Sie Ihren Namen ein.",
+    "err_email": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+    "err_company": "Bitte geben Sie Ihr Unternehmen oder Ihre Kanzlei ein.",
+    "err_role": "Bitte geben Sie Ihre Rolle ein.",
+    "err_clients": "Bitte beschreiben Sie kurz Ihre Mandanten.",
+    "submit": "Absenden",
+    "sending": "Wird gesendet ...",
+    "privacy_notice": "Wir verwenden Ihre Angaben ausschließlich, um Ihnen zu antworten. Mehr dazu in unserer <a href=\"privacy.html\">Datenschutzerklärung</a>.",
+    "success_title": "Vielen Dank, wir haben Ihre Angaben",
+    "success_desc": "Wir lesen jede Nachricht und antworten persönlich.",
+    "error_title": "Da ist etwas schiefgelaufen",
+    "error_desc": "Ihre Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie uns an <a href=\"mailto:n.khamash@prunex.ai\">n.khamash@prunex.ai</a>."
   },
   "why_prunex": {
     "meta_title": "Warum Prunex",
@@ -955,6 +992,10 @@
     "contact": {
       "title": "Kontakt & Demo anfragen | Prunex",
       "desc": "Sprechen Sie mit uns über DSGVO-konforme KI-Nutzung und den EU AI Act. Demo anfragen oder Design-Partner werden."
+    },
+    "partners": {
+      "title": "Partner werden | Prunex",
+      "desc": "Für externe Datenschutzbeauftragte, DSGVO- und AI-Act-Beratung sowie Kanzleien: Prunex an Mandanten weiterempfehlen."
     },
     "assessment": {
       "title": "Kostenloser KI-Compliance-Check (13 Standards) | Prunex",

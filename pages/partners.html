@@ -1,0 +1,590 @@
+<!-- Built by tools/build.mjs from src/pages/partners.html. Edit the template, not this file. -->
+<!DOCTYPE html>
+<html data-static-lang="de" lang="de">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="seo.partners.title">Partner werden | Prunex</title>
+  <meta name="description" data-i18n-content="seo.partners.desc" content="Für externe Datenschutzbeauftragte, DSGVO- und AI-Act-Beratung sowie Kanzleien: Prunex an Mandanten weiterempfehlen.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#1a3a2a">
+  <link rel="icon" type="image/png" href="/resources/images/logo.png">
+  <meta property="og:site_name" content="Prunex">
+  <meta property="og:type" content="website">
+  <meta property="og:title" data-i18n-content="seo.partners.title" content="Partner werden | Prunex">
+  <meta property="og:description" data-i18n-content="seo.partners.desc" content="Für externe Datenschutzbeauftragte, DSGVO- und AI-Act-Beratung sowie Kanzleien: Prunex an Mandanten weiterempfehlen.">
+  <meta property="og:image" content="https://prunex.ai/resources/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Prunex – KI-Gateway für DSGVO und EU AI Act">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://prunex.ai/resources/images/og-image.png">
+  <link rel="stylesheet" href="/resources/css/styles.css">
+  <style>
+    /* Partner page: single narrow column, deliberately plain. */
+    .partner-body {
+      max-width: 680px;
+    }
+
+    .partner-intro p {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .partner-intro p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Who this is for: a plain list, no cards, no badges, no tiers. */
+    .partner-audience {
+      list-style: none;
+      padding: 0;
+      margin: 28px 0 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .partner-audience li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    /* Mint is the one accent on this page. */
+    .partner-audience li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.6em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #86efac;
+    }
+
+    /* Form */
+    .partner-form {
+      display: grid;
+      gap: 20px;
+    }
+
+    .partner-form .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .partner-form .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: 0.01em;
+    }
+
+    .form-group label .required {
+      color: var(--green);
+      margin-left: 2px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.9375rem;
+      font-family: 'Inter', sans-serif;
+      color: var(--text-primary);
+      background: var(--white);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    /* Visible focus ring, not colour alone. */
+    .form-group input:focus-visible,
+    .form-group textarea:focus-visible {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(26, 58, 42, 0.22);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(26, 58, 42, 0.22);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      /* gray-500 on white keeps placeholder text above 4.5:1. */
+      color: var(--gray-500);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 96px;
+    }
+
+    .form-group .field-hint {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Inline validation message, hidden until the field fails. */
+    .field-error {
+      display: none;
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      color: #a3161b;
+    }
+
+    .form-group.has-error .field-error {
+      display: block;
+    }
+
+    .form-group.has-error input,
+    .form-group.has-error textarea {
+      border-color: #a3161b;
+    }
+
+    /* Honeypot: off-screen, untabbable, hidden from assistive tech. */
+    .partner-hp {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    .privacy-notice {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-top: 4px;
+    }
+
+    .privacy-notice a {
+      color: var(--text-primary);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* Result states, mirroring the contact page. */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 56px 40px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--gray-50);
+    }
+
+    .form-success.active {
+      display: block;
+    }
+
+    .form-success-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--green);
+      border-radius: 50%;
+      font-size: 1.5rem;
+      color: var(--green);
+    }
+
+    .form-success h3 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .form-success p {
+      font-size: 0.9375rem;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+  </style>
+  <link href="https://prunex.ai/pages/partners.html" rel="canonical">
+  <link href="https://prunex.ai/pages/partners.html" hreflang="de" rel="alternate">
+  <link href="https://prunex.ai/en/pages/partners.html" hreflang="en" rel="alternate">
+  <link href="https://prunex.ai/pages/partners.html" hreflang="x-default" rel="alternate">
+  <meta content="https://prunex.ai/pages/partners.html" property="og:url">
+  <meta content="de_DE" property="og:locale">
+  <meta content="en_GB" property="og:locale:alternate">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://prunex.ai/pages/partners.html#webpage",
+      "url": "https://prunex.ai/pages/partners.html",
+      "name": "Partner werden | Prunex",
+      "description": "Für externe Datenschutzbeauftragte, DSGVO- und AI-Act-Beratung sowie Kanzleien: Prunex an Mandanten weiterempfehlen.",
+      "inLanguage": "de",
+      "isPartOf": {
+        "@id": "https://prunex.ai/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Prunex",
+          "item": "https://prunex.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Partner werden",
+          "item": "https://prunex.ai/pages/partners.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+
+<body>
+  <!-- Prunex Header Component -->
+<header class="header">
+  <div class="container">
+    <div class="header-inner">
+      <a href="/" class="logo" aria-label="Prunex Home">
+        <div class="logo-mark" aria-hidden="true"><img src="/resources/images/logo.png" alt="Prunex"></div>
+        <span>Prunex</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/pages/about.html" data-i18n="header.about">Über uns</a>
+        <a href="/pages/offerings.html" data-i18n="header.offerings">Angebot</a>
+        <a href="/pages/demo-chat.html" data-i18n="header.demo">Demo</a>
+        <a href="/pages/blog.html" data-i18n="header.blog">Blog</a>
+        <a href="/pages/contact.html" data-i18n="header.contact">Kontakt</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switcher">
+          <a aria-current="true" href="/pages/partners.html" lang="de" hreflang="de" data-lang="de" class="lang-btn active">DE</a>
+          <a href="/en/pages/partners.html" lang="en" hreflang="en" data-lang="en" class="lang-btn">EN</a>
+        </div>
+        <a href="/pages/assessment.html" class="btn btn-primary" data-i18n="header.cta">Kostenlose Compliance-Prüfung</a>
+        <button class="menu-toggle" aria-label="Toggle menu"><span></span></button>
+      </div>
+    </div>
+  </div>
+  <div class="mobile-nav">
+    <a href="/pages/about.html" data-i18n="header.about">Über uns</a>
+    <a href="/pages/offerings.html" data-i18n="header.offerings">Angebot</a>
+    <a href="/pages/demo-chat.html" data-i18n="header.demo">Demo</a>
+    <a href="/pages/blog.html" data-i18n="header.blog">Blog</a>
+    <a href="/pages/contact.html" data-i18n="header.contact">Kontakt</a>
+    <a href="/pages/why-prunex.html" data-i18n="header.why_prunex">Warum Prunex</a>
+  </div>
+</header>
+
+
+  <main>
+
+    <!-- 1. Intro -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-centered reveal">
+          <span class="eyebrow" data-i18n="partners.hero_eyebrow">Partner</span>
+          <h1 data-i18n="partners.hero_title">Partner werden</h1>
+          <p data-i18n="partners.hero_desc">Empfehlen Sie Prunex den Mandanten, die Sie ohnehin beraten.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Copy block. PLACEHOLDER: replace the three partners.intro_* strings
+         in resources/i18n/de.json and resources/i18n/en.json with the real text. -->
+    <section class="section section-border-top">
+      <div class="container">
+        <div class="partner-body reveal">
+          <div class="partner-intro">
+            <h2 data-i18n="partners.intro_title">Platzhalter Überschrift</h2>
+            <p data-i18n="partners.intro_p1">Platzhalter Absatz eins. Dieser Text wird noch ersetzt.</p>
+            <p data-i18n="partners.intro_p2">Platzhalter Absatz zwei. Dieser Text wird noch ersetzt.</p>
+          </div>
+
+          <ul class="partner-audience">
+            <li data-i18n="partners.audience_1">Externe Datenschutzbeauftragte</li>
+            <li data-i18n="partners.audience_2">Beraterinnen und Berater für DSGVO und EU AI Act</li>
+            <li data-i18n="partners.audience_3">Fractional CISOs und Security-Beratung</li>
+            <li data-i18n="partners.audience_4">Kanzleien mit Schwerpunkt Technologie und Daten</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Form -->
+    <section class="section section-border-top">
+      <div class="container">
+        <div class="partner-body">
+          <h2 data-i18n="partners.form_title">Erzählen Sie uns von Ihrer Praxis</h2>
+
+          <div id="partner-form-container">
+            <form class="partner-form" id="partner-form" novalidate>
+              <!-- Web3Forms configuration, same service the contact form uses. -->
+              <input type="hidden" name="access_key" value="4652e610-846c-4bab-bc20-e9c8ff3f3684">
+              <input type="hidden" name="subject" value="New Partner Enquiry - Prunex">
+              <input type="hidden" name="from_name" value="Prunex Website">
+              <input type="hidden" name="replyto" id="partner-replyto">
+
+              <!-- Honeypot. A real person never fills this in. -->
+              <div class="partner-hp" aria-hidden="true">
+                <label for="partner-botcheck">Leave this field empty</label>
+                <input type="text" id="partner-botcheck" name="botcheck" tabindex="-1" autocomplete="off">
+              </div>
+
+              <div class="form-row">
+                <div class="form-group" id="group-name">
+                  <label for="partner-name" data-i18n-html="partners.label_name">Name <span class="required" aria-hidden="true">*</span></label>
+                  <input type="text" id="partner-name" name="name" autocomplete="name" required aria-required="true" aria-describedby="error-name" placeholder="Ihr Name" data-i18n-placeholder="partners.ph_name">
+                  <span class="field-error" id="error-name" data-i18n="partners.err_name">Bitte geben Sie Ihren Namen ein.</span>
+                </div>
+                <div class="form-group" id="group-email">
+                  <label for="partner-email" data-i18n-html="partners.label_email">E-Mail <span class="required" aria-hidden="true">*</span></label>
+                  <input type="email" id="partner-email" name="email" autocomplete="email" required aria-required="true" aria-describedby="error-email" placeholder="sie@kanzlei.de" data-i18n-placeholder="partners.ph_email">
+                  <span class="field-error" id="error-email" data-i18n="partners.err_email">Bitte geben Sie eine gültige E-Mail-Adresse ein.</span>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group" id="group-company">
+                  <label for="partner-company" data-i18n-html="partners.label_company">Unternehmen oder Kanzlei <span class="required" aria-hidden="true">*</span></label>
+                  <input type="text" id="partner-company" name="company" autocomplete="organization" required aria-required="true" aria-describedby="error-company" placeholder="Name des Unternehmens oder der Kanzlei" data-i18n-placeholder="partners.ph_company">
+                  <span class="field-error" id="error-company" data-i18n="partners.err_company">Bitte geben Sie Ihr Unternehmen oder Ihre Kanzlei ein.</span>
+                </div>
+                <div class="form-group" id="group-role">
+                  <label for="partner-role" data-i18n-html="partners.label_role">Ihre Rolle <span class="required" aria-hidden="true">*</span></label>
+                  <input type="text" id="partner-role" name="role" autocomplete="organization-title" required aria-required="true" aria-describedby="error-role" placeholder="Partnerin, DSB, Beraterin" data-i18n-placeholder="partners.ph_role">
+                  <span class="field-error" id="error-role" data-i18n="partners.err_role">Bitte geben Sie Ihre Rolle ein.</span>
+                </div>
+              </div>
+
+              <div class="form-group" id="group-clients">
+                <label for="partner-clients" data-i18n-html="partners.label_clients">Welche Mandanten beraten Sie? <span class="required" aria-hidden="true">*</span></label>
+                <textarea id="partner-clients" name="clients" required aria-required="true" aria-describedby="hint-clients error-clients" placeholder="Branche, Größe und Standort" data-i18n-placeholder="partners.ph_clients"></textarea>
+                <span class="field-hint" id="hint-clients" data-i18n="partners.hint_clients">Ein oder zwei Sätze genügen.</span>
+                <span class="field-error" id="error-clients" data-i18n="partners.err_clients">Bitte beschreiben Sie kurz Ihre Mandanten.</span>
+              </div>
+
+              <div>
+                <button type="submit" class="btn btn-primary btn-lg" id="partner-submit" style="width: 100%;" data-i18n="partners.submit">Absenden</button>
+                <!-- Translated by the same mechanism as every other string, then read by the script. -->
+                <span id="partner-sending-label" hidden data-i18n="partners.sending">Wird gesendet ...</span>
+              </div>
+
+              <p class="privacy-notice" data-i18n-html="partners.privacy_notice">Wir verwenden Ihre Angaben ausschließlich, um Ihnen zu antworten. Mehr dazu in unserer <a href="/pages/privacy.html">Datenschutzerklärung</a>.</p>
+            </form>
+          </div>
+
+          <!-- Success state -->
+          <div class="form-success" id="partner-success" role="status" aria-live="polite">
+            <div class="form-success-icon" aria-hidden="true">✓</div>
+            <h3 data-i18n="partners.success_title">Vielen Dank, wir haben Ihre Angaben</h3>
+            <p data-i18n="partners.success_desc">Wir lesen jede Nachricht und antworten persönlich.</p>
+          </div>
+
+          <!-- Error state -->
+          <div class="form-success" id="partner-error" role="alert" aria-live="assertive">
+            <div class="form-success-icon" style="border-color: #a3161b; color: #a3161b;" aria-hidden="true">!</div>
+            <h3 data-i18n="partners.error_title">Da ist etwas schiefgelaufen</h3>
+            <p data-i18n-html="partners.error_desc">Ihre Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie uns an <a href="mailto:n.khamash@prunex.ai">n.khamash@prunex.ai</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Prunex Footer Component -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="logo-mark" aria-hidden="true"><img src="/resources/images/logo.png" alt="Prunex"></div>
+          <span>Prunex</span>
+        </div>
+        <p data-i18n="footer.brand_desc">Das Governance-Gateway für KI-Tools, Agenten und LLMs – Datenlecks verhindern, Nachweise erzeugen und verantwortungsvolle KI ermöglichen.</p>
+        <p class="footer-inception"><a href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener noreferrer" data-i18n="footer.inception">Mitglied im NVIDIA Inception-Programm</a></p>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.company">Unternehmen</h4>
+        <a href="/pages/about.html" data-i18n="footer.about">Über uns</a>
+        <a href="/pages/offerings.html" data-i18n="footer.offerings">Angebot</a>
+        <a href="/pages/why-prunex.html" data-i18n="footer.why_prunex">Warum Prunex</a>
+        <a href="/pages/contact.html" data-i18n="footer.contact_link">Kontakt</a>
+        <a href="/pages/partners.html" data-i18n="footer.partners">Partner</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.resources">Ressourcen</h4>
+        <a href="/pages/demo-chat.html" data-i18n="footer.demo">Demo</a>
+        <a href="/pages/assessment.html" data-i18n="footer.compliance_assessment">Compliance-Prüfung</a>
+        <a href="/pages/ki-check.html" data-i18n="footer.ai_act_check">AI-Act-Check</a>
+        <a href="/pages/blog.html" data-i18n="footer.blog">Blog</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.legal">Rechtliches</h4>
+        <a href="/pages/privacy.html" data-i18n="footer.privacy_policy">Datenschutzerklärung</a>
+        <a href="/pages/cookies.html" data-i18n="footer.cookie_policy">Cookie-Richtlinie</a>
+        <a href="/pages/cookies.html#settings" data-i18n="footer.cookie_settings">Cookie-Einstellungen</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.contact">Kontakt</h4>
+        <a href="mailto:n.khamash@prunex.ai">n.khamash@prunex.ai</a>
+        <a href="https://www.linkedin.com/company/prunex" target="_blank" rel="noopener noreferrer" data-i18n="footer.linkedin">LinkedIn</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span data-i18n-html="footer.copyright">2026 Prunex. Alle Rechte vorbehalten.</span>
+      <div class="footer-bottom-links">
+        <a href="/pages/privacy.html">Privacy</a>
+        <a href="/pages/cookies.html">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+  <!-- Prunex Cookie Banner Component -->
+<div class="cookie-banner" role="dialog" aria-label="Cookie consent">
+  <div class="cookie-banner-inner">
+    <p><span data-i18n="cookie_banner.text">Wir verwenden Cookies, um Ihre Erfahrung zu verbessern. Durch die weitere Nutzung dieser Website stimmen Sie unserer Verwendung von Cookies zu.</span> <a href="/pages/cookies.html" data-i18n="cookie_banner.learn_more">Mehr erfahren</a>.</p>
+    <div class="cookie-banner-actions">
+      <button class="btn btn-sm" id="cookie-decline" data-i18n="cookie_banner.decline">Ablehnen</button>
+      <button class="btn btn-primary btn-sm" id="cookie-accept" data-i18n="cookie_banner.accept">Akzeptieren</button>
+    </div>
+  </div>
+</div>
+
+
+  <script src="/resources/js/components.js"></script>
+  <script src="/resources/js/i18n.js"></script>
+  <script src="/resources/js/main.js"></script>
+  <script>
+    // Partner enquiry form, submitted to Web3Forms like the contact form.
+    (function () {
+      var form = document.getElementById('partner-form');
+      if (!form) return;
+
+      var container = document.getElementById('partner-form-container');
+      var success = document.getElementById('partner-success');
+      var errorBox = document.getElementById('partner-error');
+      var submitBtn = document.getElementById('partner-submit');
+      var honeypot = document.getElementById('partner-botcheck');
+
+      // Each field: the group to flag, and what counts as filled in.
+      var fields = [
+        { id: 'partner-name', group: 'group-name' },
+        { id: 'partner-email', group: 'group-email', email: true },
+        { id: 'partner-company', group: 'group-company' },
+        { id: 'partner-role', group: 'group-role' },
+        { id: 'partner-clients', group: 'group-clients' }
+      ];
+
+      function validate() {
+        var firstBad = null;
+        fields.forEach(function (f) {
+          var input = document.getElementById(f.id);
+          var group = document.getElementById(f.group);
+          var value = input.value.trim();
+          var ok = value.length > 0;
+          if (ok && f.email) ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+          group.classList.toggle('has-error', !ok);
+          input.setAttribute('aria-invalid', ok ? 'false' : 'true');
+          if (!ok && !firstBad) firstBad = input;
+        });
+        if (firstBad) firstBad.focus();
+        return firstBad === null;
+      }
+
+      // Re-check a field once it has been corrected.
+      fields.forEach(function (f) {
+        var input = document.getElementById(f.id);
+        input.addEventListener('blur', function () {
+          if (document.getElementById(f.group).classList.contains('has-error')) validate();
+        });
+      });
+
+      function showResult(node) {
+        container.style.display = 'none';
+        if (node === success) node.classList.add('active');
+        else node.style.display = 'block';
+        node.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        // Honeypot: quietly accept and send nothing.
+        if (honeypot && honeypot.value) {
+          showResult(success);
+          return;
+        }
+
+        if (!validate()) return;
+
+        var email = document.getElementById('partner-email').value.trim();
+        document.getElementById('partner-replyto').value = email;
+
+        // Read the label now, so a language switch after load is respected.
+        var restoreLabel = submitBtn.textContent;
+        var sendingNode = document.getElementById('partner-sending-label');
+        submitBtn.disabled = true;
+        submitBtn.textContent = sendingNode ? sendingNode.textContent : 'Sending...';
+
+        fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            access_key: form.querySelector('input[name="access_key"]').value,
+            subject: 'New Partner Enquiry - Prunex',
+            from_name: 'Prunex Website',
+            replyto: email,
+            name: document.getElementById('partner-name').value.trim(),
+            email: email,
+            company_or_practice: document.getElementById('partner-company').value.trim(),
+            role: document.getElementById('partner-role').value.trim(),
+            clients_advised: document.getElementById('partner-clients').value.trim()
+          })
+        })
+          .then(function (res) { return res.json(); })
+          .then(function (result) {
+            if (result.success) showResult(success);
+            else showResult(errorBox);
+          })
+          .catch(function () { showResult(errorBox); })
+          .then(function () {
+            submitBtn.disabled = false;
+            submitBtn.textContent = restoreLabel;
+          });
+      });
+    })();
+  </script>
+</body>
+
+</html>
