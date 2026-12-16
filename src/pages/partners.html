@@ -200,6 +200,21 @@
       display: block;
     }
 
+    /* The error panel sits above a form that is still on screen. */
+    .form-error-panel.active {
+      margin-bottom: 28px;
+    }
+
+    /* These panels take focus when shown, so the ring has to be visible. */
+    .form-success:focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 3px;
+    }
+
+    .form-success:focus:not(:focus-visible) {
+      outline: none;
+    }
+
     .form-success-icon {
       width: 64px;
       height: 64px;
@@ -269,6 +284,15 @@
         <div class="partner-body">
           <h2 data-i18n="partners.form_title">Tell us about your practice</h2>
 
+          <!-- Error state. Sits above the form, which stays on screen so
+               "try again" is something the reader can actually act on. -->
+          <div class="form-success form-error-panel" id="partner-error" role="alert" tabindex="-1">
+            <div class="form-success-icon" style="border-color: #a3161b; color: #a3161b;" aria-hidden="true">!</div>
+            <h3 data-i18n="partners.error_title">Something went wrong</h3>
+            <p data-i18n-html="partners.error_desc">We could not send your message. Please try again, or email us at
+              <a href="mailto:n.khamash@prunex.ai">n.khamash@prunex.ai</a>.</p>
+          </div>
+
           <div id="partner-form-container">
             <form class="partner-form" id="partner-form" novalidate>
               <!-- Web3Forms configuration, same service the contact form uses. -->
@@ -335,19 +359,11 @@
             </form>
           </div>
 
-          <!-- Success state -->
-          <div class="form-success" id="partner-success" role="status" aria-live="polite">
+          <!-- Success state. Replaces the form, since there is nothing left to do. -->
+          <div class="form-success" id="partner-success" role="status" tabindex="-1">
             <div class="form-success-icon" aria-hidden="true">&#10003;</div>
             <h3 data-i18n="partners.success_title">Thank you, we have your details</h3>
             <p data-i18n="partners.success_desc">We read every message and will reply personally.</p>
-          </div>
-
-          <!-- Error state -->
-          <div class="form-success" id="partner-error" role="alert" aria-live="assertive">
-            <div class="form-success-icon" style="border-color: #a3161b; color: #a3161b;" aria-hidden="true">!</div>
-            <h3 data-i18n="partners.error_title">Something went wrong</h3>
-            <p data-i18n-html="partners.error_desc">We could not send your message. Please try again, or email us at
-              <a href="mailto:n.khamash@prunex.ai">n.khamash@prunex.ai</a>.</p>
           </div>
         </div>
       </div>
@@ -406,10 +422,16 @@
         });
       });
 
+      // Success replaces the form. An error keeps it, so the reader can retry
+      // without retyping. Either way focus moves to the panel, which both
+      // announces it and leaves the keyboard somewhere sensible.
       function showResult(node) {
-        container.style.display = 'none';
-        if (node === success) node.classList.add('active');
-        else node.style.display = 'block';
+        if (node === success) {
+          errorBox.classList.remove('active');
+          container.style.display = 'none';
+        }
+        node.classList.add('active');
+        node.focus();
         node.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
 
