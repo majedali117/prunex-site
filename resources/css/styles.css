@@ -318,6 +318,12 @@ p {
   transition: background var(--transition-fast), color var(--transition-fast);
 }
 
+a.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
 .lang-btn:hover {
   color: var(--text-primary);
 }
@@ -1440,3 +1446,18 @@ p {
   width: 18px;
   height: 18px;
 }
+
+/* NVIDIA Inception membership line in the footer */
+.footer-inception {
+  margin-top: 12px;
+  font-size: 0.8125rem;
+}
+
+.footer-inception a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.legal-content .translation-note:empty { display: none; }
+.legal-content .translation-note { font-style: italic; }

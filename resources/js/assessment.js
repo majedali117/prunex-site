@@ -10,7 +10,7 @@
   // ── Configuration ────────────────────────────────────────────────
   var LEAD_ENDPOINT = null; // Set to a URL to POST lead data; null = console.log
   var STORAGE_KEY = 'prunex_assessment_v1';
-  var QUESTIONS_URL = '../resources/questions.json';
+  var QUESTIONS_URL = '/resources/questions.json';
 
   // ── i18n Helper ──────────────────────────────────────────────────
   function t(key) {

@@ -33,6 +33,25 @@ prunex-site/
         └── logo.png        Official Prunex logo
 ```
 
+## Building the German and English pages
+
+The HTML you edit lives in `src/` (`src/index.html`, `src/pages/...`). Text for each
+language is in `resources/i18n/de.json` and `en.json`, keyed by the `data-i18n`
+attributes in the templates. After any change to `src/`, `resources/i18n/` or
+`resources/components/`, run:
+
+```
+npm install   # once
+npm run build
+```
+
+and commit the result. The build writes the German pages to `/` and `/pages/`,
+the English pages to `/en/`, and `sitemap.xml`. Each built page already contains
+the header, footer and its language's text, title, canonical, hreflang and JSON-LD,
+so search engines and AI crawlers see the right language without running
+JavaScript. Don't edit the built files directly: the next build overwrites them.
+Old `?lang=en` links redirect to the `/en/` page.
+
 ## Design System
 
 - **Colors**: Black & white base with restrained dark green accents (`#1a3a2a`)
