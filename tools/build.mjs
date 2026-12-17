@@ -51,6 +51,7 @@ const PAGES = {
   'pages/blog.html': ['blog', '0.7', 'weekly'],
   'pages/about.html': ['about', '0.6', 'monthly'],
   'pages/contact.html': ['contact', '0.6', 'yearly'],
+  'pages/partners.html': ['partners', '0.5', 'yearly'],
   'pages/privacy.html': ['privacy', '0.2', 'yearly'],
   'pages/cookies.html': ['cookies', '0.2', 'yearly'],
 };

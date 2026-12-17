@@ -18,6 +18,7 @@
     "offerings": "Offerings",
     "why_prunex": "Why Prunex",
     "contact_link": "Contact",
+    "partners": "Partners",
     "demo": "Demo",
     "compliance_assessment": "Compliance Assessment",
     "blog": "Blog",
@@ -440,6 +441,42 @@
     "opt_rai": "Responsible AI Oversight",
     "opt_integration": "Enterprise Integration",
     "opt_general": "General Inquiry"
+  },
+  "partners": {
+    "hero_eyebrow": "Partners",
+    "hero_title": "Become a partner",
+    "hero_desc": "Refer Prunex to the clients you already advise.",
+    "intro_title": "Placeholder headline",
+    "intro_p1": "Placeholder paragraph one. This text will be replaced.",
+    "intro_p2": "Placeholder paragraph two. This text will be replaced.",
+    "audience_1": "External data protection officers",
+    "audience_2": "GDPR and EU AI Act consultants",
+    "audience_3": "Fractional CISOs and security advisors",
+    "audience_4": "Law firms advising on technology and data",
+    "form_title": "Tell us about your practice",
+    "label_name": "Name <span class=\"required\" aria-hidden=\"true\">*</span>",
+    "label_email": "Email <span class=\"required\" aria-hidden=\"true\">*</span>",
+    "label_company": "Company or practice <span class=\"required\" aria-hidden=\"true\">*</span>",
+    "label_role": "Your role <span class=\"required\" aria-hidden=\"true\">*</span>",
+    "label_clients": "What kind of clients do you advise? <span class=\"required\" aria-hidden=\"true\">*</span>",
+    "ph_name": "Your name",
+    "ph_email": "you@practice.com",
+    "ph_company": "Firm or practice name",
+    "ph_role": "Partner, DPO, consultant",
+    "ph_clients": "Industry, size, and where they are based",
+    "hint_clients": "A sentence or two is plenty.",
+    "err_name": "Please enter your name.",
+    "err_email": "Please enter a valid email address.",
+    "err_company": "Please enter your company or practice.",
+    "err_role": "Please enter your role.",
+    "err_clients": "Please tell us a little about your clients.",
+    "submit": "Send",
+    "sending": "Sending ...",
+    "privacy_notice": "We use these details only to reply to you. See our <a href=\"privacy.html\">Privacy Policy</a>.",
+    "success_title": "Thank you, we have your details",
+    "success_desc": "We read every message and will reply personally.",
+    "error_title": "Something went wrong",
+    "error_desc": "We could not send your message. Please try again, or email us at <a href=\"mailto:n.khamash@prunex.ai\">n.khamash@prunex.ai</a>."
   },
   "why_prunex": {
     "meta_title": "Why Prunex",
@@ -955,6 +992,10 @@
     "contact": {
       "title": "Contact & request a demo | Prunex",
       "desc": "Talk to us about GDPR-compliant AI use and the EU AI Act. Request a demo or join the design partner programme."
+    },
+    "partners": {
+      "title": "Become a partner | Prunex",
+      "desc": "For external data protection officers, GDPR and EU AI Act consultants and law firms: refer Prunex to the clients you advise."
     },
     "assessment": {
       "title": "Free AI compliance assessment (13 frameworks) | Prunex",
